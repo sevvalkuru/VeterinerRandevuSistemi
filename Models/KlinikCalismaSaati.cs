@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace VeterinerKlinigi.Models;
+namespace VeterinerRandevuSistemi.Models;
 
 public class KlinikCalismaSaati
 {

@@ -1,4 +1,4 @@
-namespace VeterinerKlinigi.Models;
+namespace VeterinerRandevuSistemi.Models;
 
 public enum RandevuDurumu
 {
