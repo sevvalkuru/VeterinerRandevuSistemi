@@ -2,196 +2,92 @@
     ViewData["Title"] = "Admin Paneli";
 }
 
-<style>
-    .admin-hero {
-        background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
-        color: #ffffff;
-        border-radius: 16px;
-        padding: 1.75rem 2rem;
-        box-shadow: 0 10px 25px rgba(15, 118, 110, 0.16);
-    }
+<div class="container mt-4">
 
-    .admin-badge {
-        background-color: rgba(255, 255, 255, 0.16);
-        color: #f0fdfa;
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        font-weight: 500;
-        padding: 0.4rem 0.85rem;
-        border-radius: 999px;
-        font-size: 0.85rem;
-    }
+    <h1>Admin Paneli</h1>
 
-    .module-card {
-        border: 1px solid #e2e8f0;
-        border-radius: 14px;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        background-color: #ffffff;
-    }
-
-    .module-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
-        border-color: #0d9488;
-    }
-
-    .icon-box {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.35rem;
-        margin-bottom: 1rem;
-    }
-
-    .bg-soft-teal { background-color: #ccfbf1; color: #0f766e; }
-    .bg-soft-blue { background-color: #dbeafe; color: #1d4ed8; }
-    .bg-soft-indigo { background-color: #e0e7ff; color: #4338ca; }
-    .bg-soft-amber { background-color: #fef3c7; color: #b45309; }
-    .bg-soft-rose { background-color: #ffe4e6; color: #be123c; }
-    .bg-soft-emerald { background-color: #d1fae5; color: #047857; }
-
-    .card-action-link {
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.9rem;
-        color: #0f766e;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-    }
-
-    .card-action-link:hover {
-        color: #115e59;
-    }
-</style>
-
-<div class="container py-4">
-
-    <!-- Üst Karşılama Alanı -->
-    <div class="admin-hero mb-4">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-            <div>
-                <span class="admin-badge d-inline-block mb-2">
-                    <i class="bi bi-shield-check me-1"></i> Veteriner Randevu Sistemi
-                </span>
-                <h1 class="h2 fw-bold mb-1">Admin Paneli</h1>
-                <p class="mb-0 text-white-50">
-                    Klinik operasyonlarını, hekim kadrosunu ve randevu akışını tek noktadan yönetin.
-                </p>
-            </div>
-            <div class="text-md-end">
-                <div class="small text-white-50">Aktif Yönetici</div>
-                <div class="fw-semibold fs-6">
-                    <i class="bi bi-person-circle me-1"></i>
-                    @(User.Identity?.Name ?? "Yönetici")
-                </div>
-            </div>
-        </div>
+    <div class="alert alert-success">
+        Yönetici paneline hoş geldiniz,
+        @User.Identity?.Name!
     </div>
 
-    <!-- Yönetim Modülleri -->
-    <div class="row g-4">
+    <p>
+        Veteriner Kliniği Yönetim Sistemi
+    </p>
 
-        <div class="col-md-6 col-lg-4">
-            <div class="card module-card h-100">
-                <div class="card-body p-4 d-flex flex-column">
-                    <div class="icon-box bg-soft-teal">
-                        <i class="bi bi-hospital"></i>
-                    </div>
-                    <h5 class="card-title fw-bold mb-2">Klinik Yönetimi</h5>
-                    <p class="card-text text-muted small flex-grow-1">
-                        Klinik bilgileri, şube detayları ve çalışma saatlerini düzenleyin.
-                    </p>
-                    <a href="#" class="card-action-link mt-3">
-                        Yönetime Git <i class="bi bi-arrow-right"></i>
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Klinik Yönetimi</h5>
+                    <p>Klinik bilgileri ve çalışma saatleri.</p>
+                    <a asp-controller="Klinik"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                       Klinik Yönetimine Git
                     </a>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-6 col-lg-4">
-            <div class="card module-card h-100">
-                <div class="card-body p-4 d-flex flex-column">
-                    <div class="icon-box bg-soft-blue">
-                        <i class="bi bi-clipboard2-pulse"></i>
-                    </div>
-                    <h5 class="card-title fw-bold mb-2">Hizmet Yönetimi</h5>
-                    <p class="card-text text-muted small flex-grow-1">
-                        Muayene, aşı ve cerrahi hizmetler için süre ve ücret tanımlayın.
-                    </p>
-                    <a href="#" class="card-action-link mt-3">
-                        Yönetime Git <i class="bi bi-arrow-right"></i>
-                    </a>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Hizmet Yönetimi</h5>
+                    <p>Hizmet, süre ve ücret işlemleri.</p>
+                    <a asp-controller="Hizmet"
+   asp-action="Index"
+   class="btn btn-primary">
+    Hizmet Yönetimine Git
+</a>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-6 col-lg-4">
-            <div class="card module-card h-100">
-                <div class="card-body p-4 d-flex flex-column">
-                    <div class="icon-box bg-soft-indigo">
-                        <i class="bi bi-person-badge"></i>
-                    </div>
-                    <h5 class="card-title fw-bold mb-2">Veteriner Yönetimi</h5>
-                    <p class="card-text text-muted small flex-grow-1">
-                        Veteriner hekim kayıtlarını, uzmanlık alanlarını ve uygunluk durumlarını yönetin.
-                    </p>
-                    <a href="#" class="card-action-link mt-3">
-                        Yönetime Git <i class="bi bi-arrow-right"></i>
-                    </a>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Veteriner Yönetimi</h5>
+                    <p>Veteriner hekim ve uzmanlık işlemleri.</p>
+                    <a asp-controller="Veteriner"
+   asp-action="Index"
+   class="btn btn-primary mb-2">
+    Veteriner Yönetimine Git
+</a>
+                    <a asp-controller="Uzmanlik"
+   asp-action="Index"
+   class="btn btn-primary">
+    Uzmanlık Yönetimine Git
+</a>
+
                 </div>
             </div>
         </div>
 
-        <div class="col-md-6 col-lg-4">
-            <div class="card module-card h-100">
-                <div class="card-body p-4 d-flex flex-column">
-                    <div class="icon-box bg-soft-amber">
-                        <i class="bi bi-calendar2-check"></i>
-                    </div>
-                    <h5 class="card-title fw-bold mb-2">Randevu Yönetimi</h5>
-                    <p class="card-text text-muted small flex-grow-1">
-                        Gelen randevu taleplerini onaylayın, iptal edin ve günlük takibi yapın.
-                    </p>
-                    <a href="#" class="card-action-link mt-3">
-                        Yönetime Git <i class="bi bi-arrow-right"></i>
-                    </a>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Randevu Yönetimi</h5>
+                    <p>Randevu onay ve takip işlemleri.</p>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-6 col-lg-4">
-            <div class="card module-card h-100">
-                <div class="card-body p-4 d-flex flex-column">
-                    <div class="icon-box bg-soft-rose">
-                        <i class="bi bi-people"></i>
-                    </div>
-                    <h5 class="card-title fw-bold mb-2">Kullanıcı Yönetimi</h5>
-                    <p class="card-text text-muted small flex-grow-1">
-                        Sistem kullanıcılarını görüntüleyin, hesap durumlarını ve rolleri düzenleyin.
-                    </p>
-                    <a href="#" class="card-action-link mt-3">
-                        Yönetime Git <i class="bi bi-arrow-right"></i>
-                    </a>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Kullanıcı Yönetimi</h5>
+                    <p>Kullanıcı ve rol işlemleri.</p>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-6 col-lg-4">
-            <div class="card module-card h-100">
-                <div class="card-body p-4 d-flex flex-column">
-                    <div class="icon-box bg-soft-emerald">
-                        <i class="bi bi-bar-chart-line"></i>
-                    </div>
-                    <h5 class="card-title fw-bold mb-2">Raporlama</h5>
-                    <p class="card-text text-muted small flex-grow-1">
-                        Randevu yoğunluğu, gelir ve klinik performans istatistiklerini inceleyin.
-                    </p>
-                    <a href="#" class="card-action-link mt-3">
-                        Yönetime Git <i class="bi bi-arrow-right"></i>
-                    </a>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Raporlama</h5>
+                    <p>Klinik istatistikleri ve raporlar.</p>
                 </div>
             </div>
         </div>
