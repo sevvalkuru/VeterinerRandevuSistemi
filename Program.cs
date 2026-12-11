@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VeterinerRandevuSistemi.Data;
+using VeterinerRandevuSistemi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +19,10 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
+// Ortak servis katmanı
+builder.Services.AddScoped<MusaitlikService>();
+builder.Services.AddScoped<RandevuService>();
+builder.Services.AddScoped<AsiTakvimiService>();
 
 var app = builder.Build();
 
