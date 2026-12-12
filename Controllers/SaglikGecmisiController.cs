@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerRandevuSistemi.Data;
+using VeterinerRandevuSistemi.Services;
 
 namespace VeterinerRandevuSistemi.Controllers;
 
@@ -11,13 +12,16 @@ public class SaglikGecmisiController : Controller
 {
     private readonly ApplicationDbContext _context;
     private readonly UserManager<IdentityUser> _userManager;
+    private readonly AsiTakvimiService _asiTakvimi;
 
     public SaglikGecmisiController(
         ApplicationDbContext context,
-        UserManager<IdentityUser> userManager)
+        UserManager<IdentityUser> userManager,
+        AsiTakvimiService asiTakvimi)
     {
         _context = context;
         _userManager = userManager;
+        _asiTakvimi = asiTakvimi;
     }
 
     // Üyenin aşı geçmişini görüntüle
@@ -33,11 +37,9 @@ public class SaglikGecmisiController : Controller
 
         if (id.HasValue)
         {
-            var hayvan = await _context.EvcilHayvanlar
-                .AsNoTracking()
-                .FirstOrDefaultAsync(x =>
-                    x.Id == id.Value &&
-                    x.SahipId == kullaniciId);
+            var hayvan = await _asiTakvimi.HayvaniGetirAsync(
+                kullaniciId,
+                id.Value);
 
             if (hayvan == null)
             {
@@ -47,21 +49,10 @@ public class SaglikGecmisiController : Controller
             ViewBag.HayvanAdi = hayvan.Ad;
         }
 
-        var sorgu = _context.AsiKayitlari
-            .Include(x => x.EvcilHayvan)
-            .Where(x =>
-                x.EvcilHayvan.SahipId == kullaniciId);
-
-        if (id.HasValue)
-        {
-            sorgu = sorgu.Where(x =>
-                x.EvcilHayvanId == id.Value);
-        }
-
-        var kayitlar = await sorgu
-            .AsNoTracking()
-            .OrderByDescending(x => x.AsiTarihi)
-            .ToListAsync();
+        var kayitlar =
+            await _asiTakvimi.AsiKayitlariniGetirAsync(
+                kullaniciId,
+                id);
 
         return View(kayitlar);
     }

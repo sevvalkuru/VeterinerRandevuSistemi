@@ -2,6 +2,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VeterinerRandevuSistemi.Data;
 using VeterinerRandevuSistemi.Services;
+using Microsoft.AspNetCore.Authentication;
+using ModelContextProtocol.AspNetCore;
+using VeterinerRandevuSistemi.Mcp;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +26,33 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<MusaitlikService>();
 builder.Services.AddScoped<RandevuService>();
 builder.Services.AddScoped<AsiTakvimiService>();
+// MCP kimlik doğrulama
+builder.Services.AddAuthentication()
+    .AddBearerToken("McpBearer", options =>
+    {
+        options.BearerTokenExpiration =
+            TimeSpan.FromMinutes(30);
+    });
+
+// MCP yetkilendirme politikası
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("McpUye", policy =>
+    {
+        policy.AddAuthenticationSchemes("McpBearer");
+        policy.RequireAuthenticatedUser();
+        policy.RequireRole("Uye");
+    });
+});
+
+// MCP sunucusu
+builder.Services.AddMcpServer()
+    .WithHttpTransport(options =>
+    {
+        options.SessionMode =
+            HttpServerSessionMode.Stateless;
+    })
+    .WithToolsFromAssembly();
 
 var app = builder.Build();
 
@@ -47,6 +77,8 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 app.MapControllers();
+app.MapMcp("/mcp")
+    .RequireAuthorization("McpUye");
 
 app.MapControllerRoute(
     name: "default",
