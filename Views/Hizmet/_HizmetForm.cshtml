@@ -1,47 +1,65 @@
 @model VeterinerRandevuSistemi.Models.Hizmet
 
-<div asp-validation-summary="ModelOnly"
-     class="text-danger"></div>
+<div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 shadow-sm border-0 small mb-4" role="alert"></div>
 
-<div class="mb-3">
-    <label asp-for="Ad" class="form-label"></label>
-    <input asp-for="Ad" class="form-control" />
-    <span asp-validation-for="Ad"
-          class="text-danger"></span>
+<div class="p-3 p-md-4 rounded-3 border mb-4" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            01
+        </span>
+        <span class="small fw-bold" style="color: var(--klinik-ana);">Hizmet Tanımı</span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Ad" class="form-label fw-semibold small" style="color: var(--klinik-metin);"></label>
+        <input asp-for="Ad"
+               class="form-control bg-white"
+               placeholder="Örneğin: Genel Muayene" />
+        <span asp-validation-for="Ad" class="text-danger small d-block mt-1"></span>
+    </div>
+
+    <div class="mb-0">
+        <label asp-for="Aciklama" class="form-label fw-semibold small" style="color: var(--klinik-metin);"></label>
+        <textarea asp-for="Aciklama"
+                  class="form-control bg-white"
+                  rows="3"
+                  placeholder="Hizmet kapsamı ve hazırlık bilgileri..."></textarea>
+        <span asp-validation-for="Aciklama" class="text-danger small d-block mt-1"></span>
+    </div>
 </div>
 
-<div class="mb-3">
-    <label asp-for="Aciklama" class="form-label"></label>
-    <textarea asp-for="Aciklama"
-              class="form-control"
-              rows="3"></textarea>
-    <span asp-validation-for="Aciklama"
-          class="text-danger"></span>
+<div class="p-3 p-md-4 rounded-3 border mb-4" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            02
+        </span>
+        <span class="small fw-bold" style="color: var(--klinik-ana);">Süre ve Ücretlendirme</span>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-sm-6">
+            <label asp-for="SureDakika" class="form-label fw-semibold small" style="color: var(--klinik-metin);"></label>
+            <input asp-for="SureDakika"
+                   type="number"
+                   min="1"
+                   max="480"
+                   class="form-control bg-white sayisal-veri" />
+            <span asp-validation-for="SureDakika" class="text-danger small d-block mt-1"></span>
+        </div>
+
+        <div class="col-sm-6">
+            <label asp-for="Ucret" class="form-label fw-semibold small" style="color: var(--klinik-metin);"></label>
+            <input asp-for="Ucret"
+                   class="form-control bg-white sayisal-veri"
+                   inputmode="decimal" />
+            <span asp-validation-for="Ucret" class="text-danger small d-block mt-1"></span>
+        </div>
+    </div>
 </div>
 
-<div class="mb-3">
-    <label asp-for="SureDakika" class="form-label"></label>
-    <input asp-for="SureDakika"
-           type="number"
-           min="1"
-           max="480"
-           class="form-control" />
-    <span asp-validation-for="SureDakika"
-          class="text-danger"></span>
-</div>
-
-<div class="mb-3">
-    <label asp-for="Ucret" class="form-label"></label>
-    <input asp-for="Ucret"
-           class="form-control"
-           inputmode="decimal" />
-    <span asp-validation-for="Ucret"
-          class="text-danger"></span>
-</div>
-
-<div class="form-check mb-3">
-    <input asp-for="AktifMi"
-           class="form-check-input" />
-    <label asp-for="AktifMi"
-           class="form-check-label"></label>
+<div class="p-3 p-md-4 rounded-3 border" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+    <div class="form-check mb-0 d-flex align-items-center gap-2">
+        <input asp-for="AktifMi" class="form-check-input ms-0" />
+        <label asp-for="AktifMi" class="form-check-label fw-semibold small" style="color: var(--klinik-metin);"></label>
+    </div>
 </div>

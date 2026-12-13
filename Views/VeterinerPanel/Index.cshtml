@@ -4,169 +4,156 @@
     ViewData["Title"] = "Veteriner Paneli";
 }
 
-<div class="container mt-4">
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <span class="badge rounded-pill px-3 py-2 mb-2 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                Klinik Hekim Paneli
+            </span>
+            <h1 class="h3 fw-bold mb-1">Veteriner Paneli</h1>
+            <p class="text-muted mb-0">
+                Hastalarınızı, randevularınızı ve sağlık kayıtlarınızı buradan takip edebilirsiniz.
+            </p>
+        </div>
+        <div class="alert alert-success shadow-sm border-0 mb-0 py-2 px-3 rounded-3 small fw-medium text-nowrap">
+            Hoş geldiniz, Veteriner Hekim <strong>@Model.AdSoyad</strong>!
+        </div>
+    </div>
+</section>
 
-    <h1>Veteriner Paneli</h1>
-
-    <div class="alert alert-success">
-        Hoş geldiniz, Veteriner Hekim @Model.AdSoyad!
+<section class="row g-3 g-md-4 mb-4">
+    <div class="col-md-4">
+        <div class="kart-klinik p-4 h-100 text-center">
+            <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                Randevu Özeti
+            </span>
+            <h2 class="display-6 fw-bold sayisal-veri mb-1" style="color: var(--klinik-ana);">
+                @Model.RandevuSayisi
+            </h2>
+            <p class="text-muted small mb-0">Toplam Randevu</p>
+        </div>
     </div>
 
-    <p>
-        Hastalarınızı, randevularınızı ve sağlık
-        kayıtlarınızı buradan takip edebilirsiniz.
-    </p>
-
-    <div class="row g-3 mb-4">
-
-        <div class="col-md-4">
-            <div class="card h-100 border-primary">
-                <div class="card-body text-center">
-                    <h2 class="text-primary">
-                        @Model.RandevuSayisi
-                    </h2>
-                    <p class="mb-0">Toplam Randevu</p>
-                </div>
-            </div>
+    <div class="col-md-4">
+        <div class="kart-klinik p-4 h-100 text-center">
+            <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                Klinik Kayıt
+            </span>
+            <h2 class="display-6 fw-bold sayisal-veri mb-1" style="color: var(--klinik-ana);">
+                @Model.MuayeneSayisi
+            </h2>
+            <p class="text-muted small mb-0">Muayene Kaydı</p>
         </div>
-
-        <div class="col-md-4">
-            <div class="card h-100 border-success">
-                <div class="card-body text-center">
-                    <h2 class="text-success">
-                        @Model.MuayeneSayisi
-                    </h2>
-                    <p class="mb-0">Muayene Kaydı</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card h-100 border-info">
-                <div class="card-body text-center">
-                    <h2 class="text-info">
-                        @Model.CalismaGunuSayisi
-                    </h2>
-                    <p class="mb-0">Haftalık Çalışma Günü</p>
-                </div>
-            </div>
-        </div>
-
     </div>
 
-    <div class="row g-3">
-
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-
-                    <h5>Randevularım</h5>
-
-                    <p>
-                        Size ait randevuları
-                        görüntüleyin ve takip edin.
-                    </p>
-                <a asp-controller="VeterinerRandevu"
-                    asp-action="Index"
-                     class="btn btn-primary">
-                    Randevularımı Gör
-                </a>
-                </div>
-            </div>
+    <div class="col-md-4">
+        <div class="kart-klinik p-4 h-100 text-center">
+            <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+                Haftalık Takvim
+            </span>
+            <h2 class="display-6 fw-bold sayisal-veri mb-1" style="color: var(--klinik-ana);">
+                @Model.CalismaGunuSayisi
+            </h2>
+            <p class="text-muted small mb-0">Haftalık Çalışma Günü</p>
         </div>
+    </div>
+</section>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-
-                    <h5>Hasta Yönetimi</h5>
-
-                    <p>
-                        Hastalarınızın bilgilerini
-                        ve sağlık geçmişini görüntüleyin.
-                    </p>
-
-                </div>
-            </div>
+<section class="row g-3 g-md-4">
+    <div class="col-md-6 col-lg-4">
+        <div class="kart-klinik p-4 h-100 d-flex flex-column">
+            <span class="badge rounded-pill align-self-start mb-3 px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                01 · Randevular
+            </span>
+            <h2 class="h6 fw-bold mb-2">Randevularım</h2>
+            <p class="small text-muted flex-grow-1 mb-4">
+                Size ait randevuları görüntüleyin ve takip edin.
+            </p>
+            <a asp-controller="VeterinerRandevu"
+               asp-action="Index"
+               class="btn btn-klinik btn-sm w-100 py-2">
+                Randevularımı Gör
+            </a>
         </div>
-
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-
-                    <h5>Aşı Kayıtları</h5>
-
-                    <p>
-                        Aşı kayıtlarını oluşturun
-                        ve sonraki dozları takip edin.
-                    </p>
-
-                    <a asp-controller="AsiKaydi"
-                     asp-action="Index"
-                    class="btn btn-primary">
-                    Aşı Kayıtlarını Yönet
-                </a>
-
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-
-                    <h5>Muayene Kayıtları</h5>
-
-                    <p>
-                        Muayene notu, teşhis,
-                        tedavi ve önerileri kaydedin.
-                    </p>
-
-                    <a asp-controller="MuayeneKaydi"
-                     asp-action="Index"
-                     class="btn btn-primary">
-                     Muayene Kayıtlarını Yönet
-                    </a>
-
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-
-                    <h5>Uzmanlıklarım ve Hizmetlerim</h5>
-
-                    <p>
-                        Tanımlı uzmanlık sayısı:
-                        <strong>@Model.UzmanlikSayisi</strong>
-                    </p>
-
-                    <p>
-                        Tanımlı hizmet sayısı:
-                        <strong>@Model.HizmetSayisi</strong>
-                    </p>
-
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-
-                    <h5>Çalışma Programım</h5>
-
-                    <p>
-                        Haftalık çalışma programınızı
-                        ve müsaitlik saatlerinizi takip edin.
-                    </p>
-
-                </div>
-            </div>
-        </div>
-
     </div>
 
-</div>
+    <div class="col-md-6 col-lg-4">
+        <div class="kart-klinik p-4 h-100 d-flex flex-column">
+            <span class="badge rounded-pill align-self-start mb-3 px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                02 · Hastalar
+            </span>
+            <h2 class="h6 fw-bold mb-2">Hasta Yönetimi</h2>
+            <p class="small text-muted mb-0">
+                Hastalarınızın bilgilerini ve sağlık geçmişini görüntüleyin.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="kart-klinik p-4 h-100 d-flex flex-column">
+            <span class="badge rounded-pill align-self-start mb-3 px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                03 · Aşılar
+            </span>
+            <h2 class="h6 fw-bold mb-2">Aşı Kayıtları</h2>
+            <p class="small text-muted flex-grow-1 mb-4">
+                Aşı kayıtlarını oluşturun ve sonraki dozları takip edin.
+            </p>
+            <a asp-controller="AsiKaydi"
+               asp-action="Index"
+               class="btn btn-klinik btn-sm w-100 py-2">
+                Aşı Kayıtlarını Yönet
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="kart-klinik p-4 h-100 d-flex flex-column">
+            <span class="badge rounded-pill align-self-start mb-3 px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                04 · Muayeneler
+            </span>
+            <h2 class="h6 fw-bold mb-2">Muayene Kayıtları</h2>
+            <p class="small text-muted flex-grow-1 mb-4">
+                Muayene notu, teşhis, tedavi ve önerileri kaydedin.
+            </p>
+            <a asp-controller="MuayeneKaydi"
+               asp-action="Index"
+               class="btn btn-klinik btn-sm w-100 py-2">
+                Muayene Kayıtlarını Yönet
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="kart-klinik p-4 h-100 d-flex flex-column">
+            <span class="badge rounded-pill align-self-start mb-3 px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                05 · Yetkinlikler
+            </span>
+            <h2 class="h6 fw-bold mb-2">Uzmanlıklarım ve Hizmetlerim</h2>
+            <div class="p-3 rounded-3 border mt-1" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+                <div class="small text-muted d-flex flex-column gap-2">
+                    <div class="d-flex justify-content-between align-items-center py-1 border-bottom" style="border-color: var(--klinik-sinir) !important;">
+                        <span>Tanımlı uzmanlık sayısı</span>
+                        <strong class="text-dark sayisal-veri">@Model.UzmanlikSayisi</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-1">
+                        <span>Tanımlı hizmet sayısı</span>
+                        <strong class="text-dark sayisal-veri">@Model.HizmetSayisi</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="kart-klinik p-4 h-100 d-flex flex-column">
+            <span class="badge rounded-pill align-self-start mb-3 px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+                06 · Takvim
+            </span>
+            <h2 class="h6 fw-bold mb-2">Çalışma Programım</h2>
+            <p class="small text-muted mb-0">
+                Haftalık çalışma programınızı ve müsaitlik saatlerinizi takip edin.
+            </p>
+        </div>
+    </div>
+</section>

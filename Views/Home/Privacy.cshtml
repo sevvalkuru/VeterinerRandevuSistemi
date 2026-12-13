@@ -1,6 +1,26 @@
 ﻿@{
     ViewData["Title"] = "Privacy Policy";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+        Bilgilendirme · Gizlilik
+    </span>
+    <h1 class="h3 fw-bold mb-1">@ViewData["Title"]</h1>
+    <p class="text-muted small mb-0">
+        Klinik randevu ve sağlık kayıtlarına ilişkin veri bilgilendirmesi.
+    </p>
+</section>
+
+<section class="kart-klinik p-4 p-md-5">
+    <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom" style="border-color: var(--klinik-sinir) !important;">
+        <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            01
+        </span>
+        <h2 class="h6 fw-bold mb-0" style="color: var(--klinik-ana);">Veri Kullanımı ve Gizlilik</h2>
+    </div>
+    <p class="text-secondary mb-0" style="max-width: 72ch;">
+        Use this page to detail your site's privacy policy.
+    </p>
+</section>

@@ -1,8 +1,130 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge rounded-pill px-3 py-2 mb-3 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                Veteriner Randevu &amp; Sağlık Takip Sistemi
+            </span>
+            <h1 class="display-6 fw-bold mb-3" style="letter-spacing: -0.02em; color: var(--klinik-metin);">
+                Patili dostlarınız için planlı randevu ve düzenli sağlık takibi.
+            </h1>
+            <p class="text-secondary fs-6 mb-4" style="max-width: 58ch;">
+                Evcil hayvanlarınızın kayıtlarını oluşturun, uygun veteriner ve hizmet saatine kolayca randevu alın;
+                aşı takvimini ve muayene geçmişini tek bir panelden güvenle takip edin.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="btn btn-klinik px-4 py-2" asp-area="" asp-controller="Admin" asp-action="Index">
+                        Admin Paneline Git
+                    </a>
+                }
+                else if (User.IsInRole("Veteriner"))
+                {
+                    <a class="btn btn-klinik px-4 py-2" asp-area="" asp-controller="VeterinerPanel" asp-action="Index">
+                        Veteriner Paneline Git
+                    </a>
+                }
+                else if (User.IsInRole("Uye"))
+                {
+                    <a class="btn btn-klinik px-4 py-2" asp-area="" asp-controller="Uye" asp-action="Index">
+                        Üye Paneline Git
+                    </a>
+                }
+                else
+                {
+                    <a class="btn btn-klinik px-4 py-2" asp-area="Identity" asp-page="/Account/Login">
+                        Randevu Al / Giriş Yap
+                    </a>
+                    <a class="btn btn-klinik-ikincil px-4 py-2" asp-area="Identity" asp-page="/Account/Register">
+                        Yeni Üyelik Oluştur
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="p-4 rounded-4 border shadow-sm" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+                <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="border-color: var(--klinik-sinir) !important;">
+                    <span class="fw-semibold small text-uppercase text-muted">Klinik Akışı</span>
+                    <span class="badge rounded-pill px-3 py-1 bg-success-subtle text-success border border-success-subtle">Aktif Hizmet</span>
+                </div>
+                <ul class="list-unstyled mb-0 d-flex flex-column gap-3 small">
+                    <li class="d-flex align-items-start gap-2 p-2 rounded-3" style="background-color: var(--klinik-yuzey);">
+                        <span class="fw-bold sayisal-veri px-2 py-1 rounded-pill" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">01</span>
+                        <div>
+                            <strong class="d-block text-dark">Evcil Hayvan &amp; Randevu Yönetimi</strong>
+                            <span class="text-muted">Çakışma kontrolüyle tarih ve saat seçimi, onay ve durum takibi.</span>
+                        </div>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 p-2 rounded-3" style="background-color: var(--klinik-yuzey);">
+                        <span class="fw-bold sayisal-veri px-2 py-1 rounded-pill" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">02</span>
+                        <div>
+                            <strong class="d-block text-dark">Aşı Takvimi ve Muayene Kayıtları</strong>
+                            <span class="text-muted">Geçmiş muayene detayları, reçete/notlar ve aşı kayıtları.</span>
+                        </div>
+                    </li>
+                    <li class="d-flex align-items-start gap-2 p-2 rounded-3" style="background-color: var(--klinik-yuzey);">
+                        <span class="fw-bold sayisal-veri px-2 py-1 rounded-pill" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">03</span>
+                        <div>
+                            <strong class="d-block text-dark">Rol Bazlı Yetkilendirme</strong>
+                            <span class="text-muted">Üye, Veteriner ve Admin panelleri için ayrı ve güvenli akışlar.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row g-3 g-md-4">
+    <div class="col-md-4">
+        <div class="kart-klinik p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="fw-bold small" style="color: var(--klinik-ana);">Üye Paneli</span>
+                    <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">01</span>
+                </div>
+                <h2 class="h6 fw-bold mb-2">Dostlarınız ve Randevularınız</h2>
+                <p class="small text-muted mb-0">
+                    Evcil hayvan profillerinizi yönetin, yeni randevu talebi oluşturun ve sağlık geçmişini görüntüleyin.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="kart-klinik p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="fw-bold small" style="color: var(--klinik-ana);">Veteriner Paneli</span>
+                    <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">02</span>
+                </div>
+                <h2 class="h6 fw-bold mb-2">Muayene ve Klinik Takibi</h2>
+                <p class="small text-muted mb-0">
+                    Randevuları inceleyin, muayene kayıtlarını işleyin ve hastaların sağlık durumunu güncel tutun.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="kart-klinik p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="fw-bold small" style="color: var(--klinik-ana);">Admin Paneli</span>
+                    <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">03</span>
+                </div>
+                <h2 class="h6 fw-bold mb-2">Klinik ve Sistem Ayarları</h2>
+                <p class="small text-muted mb-0">
+                    Hizmetleri, uzmanlıkları, veteriner kadrosunu ve çalışma saatlerini tek merkezden düzenleyin.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>

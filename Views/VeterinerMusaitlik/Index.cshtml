@@ -15,125 +15,116 @@
     };
 }
 
-<div class="container mt-4">
-
-    <h1>Veteriner Müsaitlik Yönetimi</h1>
-
-    <h5 class="text-muted mb-4">
-        @Model.AdSoyad
-    </h5>
-
-    @if (TempData["Basarili"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["Basarili"]
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <div>
+            <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                Yönetim Paneli · Müsaitlik Saatleri
+            </span>
+            <h1 class="h3 fw-bold mb-1">Veteriner Müsaitlik Yönetimi</h1>
+            <p class="fw-semibold small mb-0" style="color: var(--klinik-ana);">
+                @Model.AdSoyad
+            </p>
         </div>
-    }
-
-    <div class="alert alert-info">
-        Veteriner çalışma saatleri, kliniğin
-        çalışma saatleri içerisinde olmalıdır.
+        <span class="badge rounded-pill px-3 py-2 small fw-semibold sayisal-veri align-self-sm-start" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+            @Model.Gunler.Count Gün Planı
+        </span>
     </div>
+</section>
 
-    <form asp-action="Index" method="post">
+@if (TempData["Basarili"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0 mb-4" role="alert">
+        @TempData["Basarili"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
 
-        <input type="hidden" asp-for="VeterinerId" />
+<div class="alert alert-info rounded-3 shadow-sm border-0 small mb-4" role="alert">
+    Veteriner çalışma saatleri, kliniğin çalışma saatleri içerisinde olmalıdır.
+</div>
 
-        <div asp-validation-summary="All"
-             class="text-danger"></div>
+<form asp-action="Index" method="post">
+    <input type="hidden" asp-for="VeterinerId" />
 
+    <div asp-validation-summary="All" class="alert alert-danger rounded-3 shadow-sm border-0 small mb-4" role="alert"></div>
+
+    <section class="kart-klinik p-3 p-md-4 mb-4">
         <div class="table-responsive">
-
-            <table class="table table-bordered table-striped">
-
-                <thead>
+            <table class="table table-hover align-middle mb-0">
+                <thead class="small text-muted" style="background-color: var(--klinik-zemin);">
                     <tr>
-                        <th>Gün</th>
-                        <th>Klinik Saatleri</th>
-                        <th>Çalışıyor mu?</th>
-                        <th>Başlangıç Saati</th>
-                        <th>Bitiş Saati</th>
+                        <th class="py-3 px-3 rounded-start">Gün</th>
+                        <th class="py-3 px-3">Klinik Saatleri</th>
+                        <th class="py-3 px-3">Çalışıyor mu?</th>
+                        <th class="py-3 px-3">Başlangıç Saati</th>
+                        <th class="py-3 px-3 rounded-end">Bitiş Saati</th>
                     </tr>
                 </thead>
-
-                <tbody>
-
+                <tbody class="small">
                     @for (int i = 0; i < Model.Gunler.Count; i++)
                     {
                         <tr>
-                            <td>
+                            <td class="px-3 py-3 fw-semibold text-nowrap">
                                 @gunAdlari[Model.Gunler[i].Gun]
-
-                                <input type="hidden"
-                                       asp-for="Gunler[i].Gun" />
+                                <input type="hidden" asp-for="Gunler[i].Gun" />
                             </td>
 
-                            <td>
+                            <td class="px-3 py-3 text-nowrap">
                                 @if (Model.Gunler[i].KlinikAcikMi)
                                 {
-                                    <span>
-                                        @Model.Gunler[i].KlinikAcilisSaati.ToString("HH:mm")
-                                        -
-                                        @Model.Gunler[i].KlinikKapanisSaati.ToString("HH:mm")
+                                    <span class="sayisal-veri fw-medium">
+                                        @Model.Gunler[i].KlinikAcilisSaati.ToString("HH:mm") - @Model.Gunler[i].KlinikKapanisSaati.ToString("HH:mm")
                                     </span>
                                 }
                                 else
                                 {
-                                    <span class="badge bg-danger">
-                                        Kapalı
-                                    </span>
+                                    <span class="badge rounded-pill bg-danger px-3 py-2">Kapalı</span>
                                 }
                             </td>
 
-                            <td>
-                                <input asp-for="Gunler[i].AktifMi"
-                                       class="form-check-input" />
-
-                                <span asp-validation-for="Gunler[i].AktifMi"
-                                      class="text-danger"></span>
+                            <td class="px-3 py-3">
+                                <input asp-for="Gunler[i].AktifMi" class="form-check-input" />
+                                <span asp-validation-for="Gunler[i].AktifMi" class="text-danger small d-block mt-1"></span>
                             </td>
 
-                            <td>
+                            <td class="px-3 py-3">
                                 <input asp-for="Gunler[i].BaslangicSaati"
                                        type="time"
                                        asp-format="{0:HH:mm}"
-                                       class="form-control" />
-
-                                <span asp-validation-for="Gunler[i].BaslangicSaati"
-                                      class="text-danger"></span>
+                                       class="form-control bg-white sayisal-veri" />
+                                <span asp-validation-for="Gunler[i].BaslangicSaati" class="text-danger small d-block mt-1"></span>
                             </td>
 
-                            <td>
+                            <td class="px-3 py-3">
                                 <input asp-for="Gunler[i].BitisSaati"
                                        type="time"
                                        asp-format="{0:HH:mm}"
-                                       class="form-control" />
-
-                                <span asp-validation-for="Gunler[i].BitisSaati"
-                                      class="text-danger"></span>
+                                       class="form-control bg-white sayisal-veri" />
+                                <span asp-validation-for="Gunler[i].BitisSaati" class="text-danger small d-block mt-1"></span>
                             </td>
                         </tr>
                     }
-
                 </tbody>
-
             </table>
-
         </div>
+    </section>
 
-        <button type="submit" class="btn btn-success">
-            Müsaitlik Saatlerini Kaydet
-        </button>
+    <div class="kart-klinik p-3 p-md-4">
+        <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-klinik px-4 py-2">
+                Müsaitlik Saatlerini Kaydet
+            </button>
 
-        <a asp-controller="Veteriner"
-           asp-action="Index"
-           class="btn btn-secondary">
-            Veteriner Yönetimine Dön
-        </a>
-
-    </form>
-
-</div>
+            <a asp-controller="Veteriner"
+               asp-action="Index"
+               class="btn btn-outline-secondary px-4 py-2">
+                Veteriner Yönetimine Dön
+            </a>
+        </div>
+    </div>
+</form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

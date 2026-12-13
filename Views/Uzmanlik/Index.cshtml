@@ -2,80 +2,107 @@
 
 @{
     ViewData["Title"] = "Uzmanlık Yönetimi";
+    var uzmanlikAdedi = Model.Count();
 }
 
-<div class="container mt-4">
-
-    <h1>Uzmanlık Yönetimi</h1>
-
-    <p>Veteriner hekimlerin uzmanlık alanlarını yönetebilirsiniz.</p>
-
-    @if (TempData["Basarili"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["Basarili"]
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <span class="badge rounded-pill px-3 py-1 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    Yönetim Paneli · Uzmanlıklar
+                </span>
+                <span class="badge rounded-pill px-3 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+                    @uzmanlikAdedi Kayıt
+                </span>
+            </div>
+            <h1 class="h3 fw-bold mb-1">Uzmanlık Yönetimi</h1>
+            <p class="text-muted small mb-0">
+                Veteriner hekimlerin uzmanlık alanlarını yönetebilirsiniz.
+            </p>
         </div>
-    }
+        <a asp-action="Create" class="btn btn-klinik px-4 py-2 text-nowrap align-self-start align-self-md-center">
+            + Yeni Uzmanlık Ekle
+        </a>
+    </div>
+</section>
 
-    @if (TempData["Hata"] != null)
-    {
-        <div class="alert alert-danger">
-            @TempData["Hata"]
-        </div>
-    }
+@if (TempData["Basarili"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0 mb-4" role="alert">
+        @TempData["Basarili"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
 
-    <a asp-action="Create"
-       class="btn btn-success mb-3">
-        Yeni Uzmanlık Ekle
-    </a>
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0 mb-4" role="alert">
+        @TempData["Hata"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            Henüz uzmanlık alanı bulunmamaktadır.
-        </div>
-    }
-    else
-    {
-        <table class="table table-bordered table-striped">
-
-            <thead>
-                <tr>
-                    <th>Uzmanlık Adı</th>
-                    <th>İşlemler</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                @foreach (var uzmanlik in Model)
-                {
+@if (!Model.Any())
+{
+    <section class="kart-klinik p-5 text-center mb-4 position-relative overflow-hidden">
+        <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+        <span class="badge rounded-pill px-3 py-2 mb-2 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            Boş Liste
+        </span>
+        <h2 class="h5 fw-bold mb-2">Henüz uzmanlık alanı bulunmamaktadır.</h2>
+        <p class="text-muted small mb-4">
+            Veteriner kadrosuna yetkinlik tanımlayabilmek için yeni bir uzmanlık alanı ekleyin.
+        </p>
+        <a asp-action="Create" class="btn btn-klinik px-4 py-2">
+            Yeni Uzmanlık Ekle
+        </a>
+    </section>
+}
+else
+{
+    <section class="kart-klinik p-3 p-md-4 mb-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="small text-muted" style="background-color: var(--klinik-zemin);">
                     <tr>
-                        <td>@uzmanlik.Ad</td>
-
-                        <td>
-                            <a asp-action="Edit"
-                               asp-route-id="@uzmanlik.Id"
-                               class="btn btn-primary btn-sm">
-                                Düzenle
-                            </a>
-
-                            <a asp-action="Delete"
-                               asp-route-id="@uzmanlik.Id"
-                               class="btn btn-danger btn-sm">
-                                Sil
-                            </a>
-                        </td>
+                        <th class="py-3 px-3 rounded-start">Uzmanlık Adı</th>
+                        <th class="py-3 px-3 text-end rounded-end">İşlemler</th>
                     </tr>
-                }
-            </tbody>
+                </thead>
+                <tbody class="small">
+                    @foreach (var uzmanlik in Model)
+                    {
+                        <tr>
+                            <td class="px-3 py-3 fw-semibold">@uzmanlik.Ad</td>
+                            <td class="px-3 py-3 text-end">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                                    <a asp-action="Edit"
+                                       asp-route-id="@uzmanlik.Id"
+                                       class="btn btn-klinik btn-sm px-3">
+                                        Düzenle
+                                    </a>
 
-        </table>
-    }
+                                    <a asp-action="Delete"
+                                       asp-route-id="@uzmanlik.Id"
+                                       class="btn btn-outline-danger btn-sm px-3 rounded-3 fw-semibold">
+                                        Sil
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
 
+<div class="kart-klinik p-3 p-md-4">
     <a asp-controller="Admin"
        asp-action="Index"
-       class="btn btn-secondary">
+       class="btn btn-klinik-ikincil px-4 py-2">
         Admin Paneline Dön
     </a>
-
 </div>

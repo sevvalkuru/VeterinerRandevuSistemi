@@ -2,106 +2,123 @@
 
 @{
     ViewData["Title"] = "Hizmet Yönetimi";
+    var hizmetAdedi = Model.Count();
 }
 
-<div class="container mt-4">
-
-    <h1>Hizmet Yönetimi</h1>
-
-    <p>Kliniğin sunduğu hizmetleri yönetebilirsiniz.</p>
-
-    @if (TempData["Basarili"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["Basarili"]
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge rounded-pill px-3 py-1 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    Yönetim Paneli · Hizmetler
+                </span>
+                <span class="badge rounded-pill px-3 py-1 fw-semibold sayisal-veri" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+                    @hizmetAdedi Hizmet
+                </span>
+            </div>
+            <h1 class="h3 fw-bold mb-1">Hizmet Yönetimi</h1>
+            <p class="text-muted small mb-0">
+                Kliniğin sunduğu hizmetleri yönetebilirsiniz.
+            </p>
         </div>
-    }
+        <a asp-action="Create" class="btn btn-klinik px-4 py-2 text-nowrap">
+            + Yeni Hizmet Ekle
+        </a>
+    </div>
+</section>
 
-    @if (TempData["Hata"] != null)
-    {
-        <div class="alert alert-danger">
-            @TempData["Hata"]
-        </div>
-    }
+@if (TempData["Basarili"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0 mb-4" role="alert">
+        @TempData["Basarili"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
 
-    <a asp-action="Create"
-       class="btn btn-success mb-3">
-        Yeni Hizmet Ekle
-    </a>
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0 mb-4" role="alert">
+        @TempData["Hata"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            Henüz kayıtlı hizmet bulunmamaktadır.
-        </div>
-    }
-    else
-    {
+@if (!Model.Any())
+{
+    <section class="kart-klinik p-5 text-center mb-4">
+        <span class="badge rounded-pill px-3 py-2 mb-2 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            Boş Liste
+        </span>
+        <h2 class="h5 fw-bold mb-2">Henüz kayıtlı hizmet bulunmamaktadır.</h2>
+        <p class="text-muted small mb-4">
+            Randevu oluştururken seçilebilmesi için kliniğinize yeni hizmet tanımlayın.
+        </p>
+        <a asp-action="Create" class="btn btn-klinik px-4 py-2">
+            Yeni Hizmet Ekle
+        </a>
+    </section>
+}
+else
+{
+    <section class="kart-klinik p-3 p-md-4 mb-4">
         <div class="table-responsive">
-
-            <table class="table table-bordered table-striped">
-
-                <thead>
+            <table class="table table-hover align-middle mb-0">
+                <thead class="small text-muted" style="background-color: var(--klinik-zemin);">
                     <tr>
-                        <th>Hizmet Adı</th>
-                        <th>Açıklama</th>
-                        <th>Süre</th>
-                        <th>Ücret</th>
-                        <th>Durum</th>
-                        <th>İşlemler</th>
+                        <th class="py-3 px-3 rounded-start">Hizmet Adı</th>
+                        <th class="py-3 px-3">Açıklama</th>
+                        <th class="py-3 px-3">Süre</th>
+                        <th class="py-3 px-3">Ücret</th>
+                        <th class="py-3 px-3">Durum</th>
+                        <th class="py-3 px-3 text-end rounded-end">İşlemler</th>
                     </tr>
                 </thead>
-
-                <tbody>
+                <tbody class="small">
                     @foreach (var hizmet in Model)
                     {
                         <tr>
-                            <td>@hizmet.Ad</td>
-                            <td>@hizmet.Aciklama</td>
-                            <td>@hizmet.SureDakika dk</td>
-                            <td>@hizmet.Ucret.ToString("N2") TL</td>
-
-                            <td>
+                            <td class="px-3 py-3 fw-semibold">@hizmet.Ad</td>
+                            <td class="px-3 py-3">@hizmet.Aciklama</td>
+                            <td class="px-3 py-3 sayisal-veri text-nowrap">@hizmet.SureDakika dk</td>
+                            <td class="px-3 py-3 sayisal-veri fw-bold text-nowrap" style="color: var(--klinik-ana);">@hizmet.Ucret.ToString("N2") TL</td>
+                            <td class="px-3 py-3 text-nowrap">
                                 @if (hizmet.AktifMi)
                                 {
-                                    <span class="badge bg-success">
-                                        Aktif
-                                    </span>
+                                    <span class="badge rounded-pill bg-success px-3 py-2">Aktif</span>
                                 }
                                 else
                                 {
-                                    <span class="badge bg-secondary">
-                                        Pasif
-                                    </span>
+                                    <span class="badge rounded-pill bg-secondary px-3 py-2">Pasif</span>
                                 }
                             </td>
+                            <td class="px-3 py-3 text-end text-nowrap">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                    <a asp-action="Edit"
+                                       asp-route-id="@hizmet.Id"
+                                       class="btn btn-klinik btn-sm px-3">
+                                        Düzenle
+                                    </a>
 
-                            <td>
-                                <a asp-action="Edit"
-                                   asp-route-id="@hizmet.Id"
-                                   class="btn btn-primary btn-sm">
-                                    Düzenle
-                                </a>
-
-                                <a asp-action="Delete"
-                                   asp-route-id="@hizmet.Id"
-                                   class="btn btn-danger btn-sm">
-                                    Sil
-                                </a>
+                                    <a asp-action="Delete"
+                                       asp-route-id="@hizmet.Id"
+                                       class="btn btn-outline-danger btn-sm px-3">
+                                        Sil
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     }
                 </tbody>
-
             </table>
-
         </div>
-    }
+    </section>
+}
 
+<div>
     <a asp-controller="Admin"
        asp-action="Index"
-       class="btn btn-secondary">
+       class="btn btn-outline-secondary px-4 py-2">
         Admin Paneline Dön
     </a>
-
 </div>

@@ -4,58 +4,58 @@
     ViewData["Title"] = "Yeni Aşı Kaydı";
 }
 
-<div class="container mt-4">
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+        Hekim Ajandası · Yeni Aşı Kaydı
+    </span>
+    <h1 class="h3 fw-bold mb-1">Yeni Aşı Kaydı Ekle</h1>
+    <p class="text-muted small mb-0">
+        Hastaya uygulanan aşının bilgilerini giriniz.
+    </p>
+</section>
 
-    <h1>Yeni Aşı Kaydı Ekle</h1>
-
-    <p>Hastaya uygulanan aşının bilgilerini giriniz.</p>
-
-    <div class="row">
-
-        <div class="col-md-6">
-
+<div class="row">
+    <div class="col-lg-8 col-xl-7">
+        <div class="kart-klinik p-4 p-md-5">
             <form asp-action="Create" method="post">
+                <div class="p-3 p-md-4 rounded-3 border mb-4" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                            00
+                        </span>
+                        <span class="small fw-bold" style="color: var(--klinik-ana);">Hasta Seçimi</span>
+                    </div>
 
-                <div class="mb-3">
+                    <div class="mb-0">
+                        <label asp-for="EvcilHayvanId" class="form-label fw-semibold small" style="color: var(--klinik-metin);">
+                            Hasta Seçiniz
+                        </label>
 
-                    <label asp-for="EvcilHayvanId"
-                           class="form-label">
-                        Hasta Seçiniz
-                    </label>
+                        <select asp-for="EvcilHayvanId"
+                                asp-items="ViewBag.Hayvanlar"
+                                class="form-select bg-white">
+                            <option value="">Hasta seçiniz</option>
+                        </select>
 
-                    <select asp-for="EvcilHayvanId"
-                            asp-items="ViewBag.Hayvanlar"
-                            class="form-select">
-
-                        <option value="">
-                            Hasta seçiniz
-                        </option>
-
-                    </select>
-
-                    <span asp-validation-for="EvcilHayvanId"
-                          class="text-danger"></span>
-
+                        <span asp-validation-for="EvcilHayvanId" class="text-danger small d-block mt-1"></span>
+                    </div>
                 </div>
 
                 <partial name="_AsiForm" model="Model" />
 
-                <button type="submit"
-                        class="btn btn-success">
-                    Kaydet
-                </button>
+                <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top" style="border-color: var(--klinik-sinir) !important;">
+                    <button type="submit" class="btn btn-klinik px-4 py-2">
+                        Kaydet
+                    </button>
 
-                <a asp-action="Index"
-                   class="btn btn-secondary">
-                    İptal
-                </a>
-
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2">
+                        İptal
+                    </a>
+                </div>
             </form>
-
         </div>
-
     </div>
-
 </div>
 
 @section Scripts {

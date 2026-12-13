@@ -2,118 +2,107 @@
 
 @{
     ViewData["Title"] = "Aşı Geçmişi";
+    var kayitAdedi = Model.Count();
 }
 
-<div class="container mt-4">
-
-    <h1>Aşı Geçmişi</h1>
-
-    @if (ViewBag.HayvanAdi != null)
-    {
-        <h5 class="text-muted">
-            @ViewBag.HayvanAdi
-        </h5>
-    }
-
-    <p>
-        Evcil hayvanlarınıza uygulanan aşıları
-        ve sonraki doz tarihlerini görüntüleyebilirsiniz.
-    </p>
-
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            Henüz görüntülenecek aşı kaydı bulunmamaktadır.
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <div>
+            <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                Sağlık Kayıtları · Aşı
+            </span>
+            <h1 class="h3 fw-bold mb-1">Aşı Geçmişi</h1>
+            @if (ViewBag.HayvanAdi != null)
+            {
+                <div class="fw-semibold small mb-1" style="color: var(--klinik-ana);">
+                    Seçili Dostumuz: @ViewBag.HayvanAdi
+                </div>
+            }
+            <p class="text-muted small mb-0">
+                Evcil hayvanlarınıza uygulanan aşıları ve sonraki doz tarihlerini görüntüleyebilirsiniz.
+            </p>
         </div>
-    }
-    else
-    {
+        <span class="badge rounded-pill px-3 py-2 small fw-semibold sayisal-veri align-self-sm-start" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+            @kayitAdedi Kayıt
+        </span>
+    </div>
+</section>
+
+@if (!Model.Any())
+{
+    <section class="kart-klinik p-5 text-center mb-4">
+        <span class="badge rounded-pill px-3 py-2 mb-2 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            Boş Liste
+        </span>
+        <h2 class="h5 fw-bold mb-2">Henüz görüntülenecek aşı kaydı bulunmamaktadır.</h2>
+        <p class="text-muted small mb-0">
+            Klinik kayıtları eklendiğinde uygulanan aşılar ve sonraki doz tarihleri burada listelenir.
+        </p>
+    </section>
+}
+else
+{
+    <section class="kart-klinik p-3 p-md-4 mb-4">
         <div class="table-responsive">
-
-            <table class="table table-bordered table-striped">
-
-                <thead>
+            <table class="table table-hover align-middle mb-0">
+                <thead class="small text-muted" style="background-color: var(--klinik-zemin);">
                     <tr>
-                        <th>Evcil Hayvan</th>
-                        <th>Aşı Adı</th>
-                        <th>Aşı Tarihi</th>
-                        <th>Sonraki Doz Tarihi</th>
-                        <th>Durum</th>
-                        <th>Açıklama</th>
+                        <th class="py-3 px-3 rounded-start">Evcil Hayvan</th>
+                        <th class="py-3 px-3">Aşı Adı</th>
+                        <th class="py-3 px-3">Aşı Tarihi</th>
+                        <th class="py-3 px-3">Sonraki Doz Tarihi</th>
+                        <th class="py-3 px-3">Durum</th>
+                        <th class="py-3 px-3 rounded-end">Açıklama</th>
                     </tr>
                 </thead>
-
-                <tbody>
-
+                <tbody class="small">
                     @foreach (var kayit in Model)
                     {
                         <tr>
-
-                            <td>@kayit.EvcilHayvan.Ad</td>
-
-                            <td>@kayit.AsiAdi</td>
-
-                            <td>
-                                @kayit.AsiTarihi.ToString("dd.MM.yyyy")
-                            </td>
-
-                            <td>
-                                @(kayit.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")
-                            </td>
-
-                            <td>
-
+                            <td class="px-3 py-3 fw-semibold">@kayit.EvcilHayvan.Ad</td>
+                            <td class="px-3 py-3">@kayit.AsiAdi</td>
+                            <td class="px-3 py-3 sayisal-veri text-nowrap">@kayit.AsiTarihi.ToString("dd.MM.yyyy")</td>
+                            <td class="px-3 py-3 sayisal-veri text-nowrap">@(kayit.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")</td>
+                            <td class="px-3 py-3 text-nowrap">
                                 @if (!kayit.SonrakiDozTarihi.HasValue)
                                 {
-                                    <span class="badge bg-secondary">
-                                        Tarih Belirtilmemiş
-                                    </span>
+                                    <span class="badge rounded-pill bg-secondary px-3 py-2">Tarih Belirtilmemiş</span>
                                 }
-                                else if (kayit.SonrakiDozTarihi.Value.Date <
-                                         DateTime.Today)
+                                else if (kayit.SonrakiDozTarihi.Value.Date < DateTime.Today)
                                 {
-                                    <span class="badge bg-danger">
-                                        Tarihi Geçmiş
-                                    </span>
+                                    <span class="badge rounded-pill bg-danger px-3 py-2">Tarihi Geçmiş</span>
                                 }
-                                else if (kayit.SonrakiDozTarihi.Value.Date <=
-                                         DateTime.Today.AddDays(7))
+                                else if (kayit.SonrakiDozTarihi.Value.Date <= DateTime.Today.AddDays(7))
                                 {
-                                    <span class="badge bg-warning text-dark">
-                                        Yaklaşıyor
-                                    </span>
+                                    <span class="badge rounded-pill bg-warning text-dark px-3 py-2">Yaklaşıyor</span>
                                 }
                                 else
                                 {
-                                    <span class="badge bg-success">
-                                        Planlandı
-                                    </span>
+                                    <span class="badge rounded-pill bg-success px-3 py-2">Planlandı</span>
                                 }
-
                             </td>
-
-                            <td>@(kayit.Aciklama ?? "-")</td>
-
+                            <td class="px-3 py-3">@(kayit.Aciklama ?? "-")</td>
                         </tr>
                     }
-
                 </tbody>
-
             </table>
-
         </div>
-    }
+    </section>
+}
 
-    <a asp-controller="EvcilHayvan"
-       asp-action="Index"
-       class="btn btn-secondary">
-        Hayvanlarım
-    </a>
+<div class="kart-klinik p-3 p-md-4">
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="EvcilHayvan"
+           asp-action="Index"
+           class="btn btn-klinik px-4 py-2">
+            Hayvanlarım
+        </a>
 
-    <a asp-controller="Uye"
-       asp-action="Index"
-       class="btn btn-outline-secondary">
-        Üye Paneline Dön
-    </a>
-
+        <a asp-controller="Uye"
+           asp-action="Index"
+           class="btn btn-outline-secondary px-4 py-2">
+            Üye Paneline Dön
+        </a>
+    </div>
 </div>

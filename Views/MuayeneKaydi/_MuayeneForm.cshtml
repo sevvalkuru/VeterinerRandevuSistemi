@@ -1,60 +1,75 @@
 @model VeterinerRandevuSistemi.Models.MuayeneKaydi
 
-<div asp-validation-summary="ModelOnly"
-     class="text-danger"></div>
+<div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 shadow-sm border-0 small mb-4" role="alert"></div>
 
-<div class="mb-3">
+<div class="p-3 p-md-4 rounded-3 border mb-4" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            01
+        </span>
+        <span class="small fw-bold" style="color: var(--klinik-ana);">Muayene Gözlemleri</span>
+    </div>
 
-    <label asp-for="MuayeneNotu"
-           class="form-label"></label>
-
-    <textarea asp-for="MuayeneNotu"
-              class="form-control"
-              rows="5"></textarea>
-
-    <span asp-validation-for="MuayeneNotu"
-          class="text-danger"></span>
-
+    <div class="mb-0">
+        <label asp-for="MuayeneNotu" class="form-label fw-semibold small" style="color: var(--klinik-metin);"></label>
+        <textarea asp-for="MuayeneNotu"
+                  class="form-control bg-white"
+                  rows="5"
+                  placeholder="Fiziksel muayene bulguları ve klinik gözlemler..."></textarea>
+        <span asp-validation-for="MuayeneNotu" class="text-danger small d-block mt-1"></span>
+    </div>
 </div>
 
-<div class="mb-3">
+<div class="p-3 p-md-4 rounded-3 border mb-4" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            02
+        </span>
+        <span class="small fw-bold" style="color: var(--klinik-ana);">Teşhis</span>
+    </div>
 
-    <label asp-for="Teshis"
-           class="form-label"></label>
-
-    <textarea asp-for="Teshis"
-              class="form-control"
-              rows="3"></textarea>
-
-    <span asp-validation-for="Teshis"
-          class="text-danger"></span>
-
+    <div class="mb-0">
+        <label asp-for="Teshis" class="form-label fw-semibold small" style="color: var(--klinik-metin);"></label>
+        <textarea asp-for="Teshis"
+                  class="form-control bg-white"
+                  rows="3"
+                  placeholder="Koyulan tanı veya ön teşhis..."></textarea>
+        <span asp-validation-for="Teshis" class="text-danger small d-block mt-1"></span>
+    </div>
 </div>
 
-<div class="mb-3">
+<div class="p-3 p-md-4 rounded-3 border mb-4" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            03
+        </span>
+        <span class="small fw-bold" style="color: var(--klinik-ana);">Tedavi Planı</span>
+    </div>
 
-    <label asp-for="Tedavi"
-           class="form-label"></label>
-
-    <textarea asp-for="Tedavi"
-              class="form-control"
-              rows="4"></textarea>
-
-    <span asp-validation-for="Tedavi"
-          class="text-danger"></span>
-
+    <div class="mb-0">
+        <label asp-for="Tedavi" class="form-label fw-semibold small" style="color: var(--klinik-metin);"></label>
+        <textarea asp-for="Tedavi"
+                  class="form-control bg-white"
+                  rows="4"
+                  placeholder="Uygulanan veya reçete edilen tedavi adımları..."></textarea>
+        <span asp-validation-for="Tedavi" class="text-danger small d-block mt-1"></span>
+    </div>
 </div>
 
-<div class="mb-3">
+<div class="p-3 p-md-4 rounded-3 border" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+            04
+        </span>
+        <span class="small fw-bold" style="color: var(--klinik-ana);">Bakım ve Takip Önerileri</span>
+    </div>
 
-    <label asp-for="Oneriler"
-           class="form-label"></label>
-
-    <textarea asp-for="Oneriler"
-              class="form-control"
-              rows="4"></textarea>
-
-    <span asp-validation-for="Oneriler"
-          class="text-danger"></span>
-
+    <div class="mb-0">
+        <label asp-for="Oneriler" class="form-label fw-semibold small" style="color: var(--klinik-metin);"></label>
+        <textarea asp-for="Oneriler"
+                  class="form-control bg-white"
+                  rows="4"
+                  placeholder="Hasta sahibine yönelik ev içi bakım ve kontrol önerileri..."></textarea>
+        <span asp-validation-for="Oneriler" class="text-danger small d-block mt-1"></span>
+    </div>
 </div>

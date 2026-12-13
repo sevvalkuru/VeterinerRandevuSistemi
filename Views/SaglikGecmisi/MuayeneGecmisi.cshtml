@@ -2,102 +2,96 @@
 
 @{
     ViewData["Title"] = "Muayene Geçmişi";
+    var kayitAdedi = Model.Count();
 }
 
-<div class="container mt-4">
-
-    <h1>Muayene Geçmişi</h1>
-
-    @if (ViewBag.HayvanAdi != null)
-    {
-        <h5 class="text-muted">
-            @ViewBag.HayvanAdi
-        </h5>
-    }
-
-    <p>
-        Evcil hayvanlarınıza ait geçmiş muayene,
-        teşhis ve tedavi bilgilerini görüntüleyebilirsiniz.
-    </p>
-
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            Henüz görüntülenecek muayene kaydı bulunmamaktadır.
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <div>
+            <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                Sağlık Kayıtları · Muayene
+            </span>
+            <h1 class="h3 fw-bold mb-1">Muayene Geçmişi</h1>
+            @if (ViewBag.HayvanAdi != null)
+            {
+                <div class="fw-semibold small mb-1" style="color: var(--klinik-ana);">
+                    Seçili Dostumuz: @ViewBag.HayvanAdi
+                </div>
+            }
+            <p class="text-muted small mb-0">
+                Evcil hayvanlarınıza ait geçmiş muayene, teşhis ve tedavi bilgilerini görüntüleyebilirsiniz.
+            </p>
         </div>
-    }
-    else
-    {
+        <span class="badge rounded-pill px-3 py-2 small fw-semibold sayisal-veri align-self-sm-start" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+            @kayitAdedi Kayıt
+        </span>
+    </div>
+</section>
+
+@if (!Model.Any())
+{
+    <section class="kart-klinik p-5 text-center mb-4">
+        <span class="badge rounded-pill px-3 py-2 mb-2 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            Boş Liste
+        </span>
+        <h2 class="h5 fw-bold mb-2">Henüz görüntülenecek muayene kaydı bulunmamaktadır.</h2>
+        <p class="text-muted small mb-0">
+            Tamamlanan muayeneler ve teşhis kayıtları burada kronolojik olarak listelenir.
+        </p>
+    </section>
+}
+else
+{
+    <section class="kart-klinik p-3 p-md-4 mb-4">
         <div class="table-responsive">
-
-            <table class="table table-bordered table-striped">
-
-                <thead>
+            <table class="table table-hover align-middle mb-0">
+                <thead class="small text-muted" style="background-color: var(--klinik-zemin);">
                     <tr>
-                        <th>Evcil Hayvan</th>
-                        <th>Veteriner</th>
-                        <th>Hizmet</th>
-                        <th>Muayene Tarihi</th>
-                        <th>Teşhis</th>
-                        <th>İşlemler</th>
+                        <th class="py-3 px-3 rounded-start">Evcil Hayvan</th>
+                        <th class="py-3 px-3">Veteriner</th>
+                        <th class="py-3 px-3">Hizmet</th>
+                        <th class="py-3 px-3">Muayene Tarihi</th>
+                        <th class="py-3 px-3">Teşhis</th>
+                        <th class="py-3 px-3 text-end rounded-end">İşlemler</th>
                     </tr>
                 </thead>
-
-                <tbody>
-
+                <tbody class="small">
                     @foreach (var kayit in Model)
                     {
                         <tr>
-
-                            <td>
-                                @kayit.Randevu.EvcilHayvan.Ad
-                            </td>
-
-                            <td>
-                                @kayit.Randevu.Veteriner.Ad
-                                @kayit.Randevu.Veteriner.Soyad
-                            </td>
-
-                            <td>
-                                @kayit.Randevu.Hizmet.Ad
-                            </td>
-
-                            <td>
-                                @kayit.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
-                            </td>
-
-                            <td>
-                                @(kayit.Teshis ?? "-")
-                            </td>
-
-                            <td>
+                            <td class="px-3 py-3 fw-semibold">@kayit.Randevu.EvcilHayvan.Ad</td>
+                            <td class="px-3 py-3">@kayit.Randevu.Veteriner.Ad @kayit.Randevu.Veteriner.Soyad</td>
+                            <td class="px-3 py-3">@kayit.Randevu.Hizmet.Ad</td>
+                            <td class="px-3 py-3 sayisal-veri text-nowrap">@kayit.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td class="px-3 py-3">@(kayit.Teshis ?? "-")</td>
+                            <td class="px-3 py-3 text-end text-nowrap">
                                 <a asp-action="MuayeneDetay"
                                    asp-route-id="@kayit.Id"
-                                   class="btn btn-info btn-sm">
+                                   class="btn btn-klinik btn-sm px-3">
                                     Detaylar
                                 </a>
                             </td>
-
                         </tr>
                     }
-
                 </tbody>
-
             </table>
-
         </div>
-    }
+    </section>
+}
 
-    <a asp-controller="EvcilHayvan"
-       asp-action="Index"
-       class="btn btn-secondary">
-        Hayvanlarım
-    </a>
+<div class="kart-klinik p-3 p-md-4">
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="EvcilHayvan"
+           asp-action="Index"
+           class="btn btn-klinik px-4 py-2">
+            Hayvanlarım
+        </a>
 
-    <a asp-controller="Uye"
-       asp-action="Index"
-       class="btn btn-outline-secondary">
+        <a asp-controller="Uye"
+           asp-action="Index"
+           class="btn btn-outline-secondary px-4 py-2">
         Üye Paneline Dön
-    </a>
-
+        </a>
+    </div>
 </div>

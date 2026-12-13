@@ -1,64 +1,76 @@
 ﻿@page
 @model RegisterModel
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = "Kayıt Ol";
 }
 
-<h1>@ViewData["Title"]</h1>
+<div class="row justify-content-center py-2">
+    <div class="col-lg-5 col-md-7">
+        <div class="kart-klinik p-4 p-md-5 position-relative overflow-hidden">
+            <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
 
-<div class="row">
-    <div class="col-md-4">
-        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-            <h2>Create a new account.</h2>
-            <hr />
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                <label asp-for="Input.Email">Email</label>
-                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="badge rounded-pill px-3 py-2 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    Yeni Üyelik
+                </span>
+                <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+                    01
+                </span>
             </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label asp-for="Input.Password">Password</label>
-                <span asp-validation-for="Input.Password" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label asp-for="Input.ConfirmPassword">Confirm Password</label>
-                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
-            </div>
-            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
-        </form>
-    </div>
-    <div class="col-md-6 col-md-offset-2">
-        <section>
-            <h3>Use another service to register.</h3>
-            <hr />
-            @{
-                if ((Model.ExternalLogins?.Count ?? 0) == 0)
-                {
-                    <div>
-                        <p>
-                            There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">article
-                            about setting up this ASP.NET application to support logging in via external services</a>.
-                        </p>
+            <h1 class="h3 fw-bold mb-1">@ViewData["Title"]</h1>
+            <p class="text-muted small mb-4">Evcil hayvan randevularınızı ve sağlık kayıtlarınızı yönetmek için hesap oluşturun.</p>
+
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small rounded-3 shadow-sm border-0" role="alert"></div>
+
+                <div class="p-3 rounded-3 border mb-3" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Email" class="form-control bg-white" autocomplete="username" aria-required="true" placeholder="ad.soyad@ornek.com" />
+                        <label asp-for="Input.Email">E-posta Adresi</label>
+                        <span asp-validation-for="Input.Email" class="text-danger small d-block mt-1"></span>
                     </div>
-                }
-                else
-                {
-                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
-                        <div>
-                            <p>
-                                @foreach (var provider in Model.ExternalLogins!)
-                                {
-                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
-                                }
-                            </p>
-                        </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Password" class="form-control bg-white" autocomplete="new-password" aria-required="true" placeholder="Şifre" />
+                        <label asp-for="Input.Password">Şifre</label>
+                        <span asp-validation-for="Input.Password" class="text-danger small d-block mt-1"></span>
+                    </div>
+
+                    <div class="form-floating">
+                        <input asp-for="Input.ConfirmPassword" class="form-control bg-white" autocomplete="new-password" aria-required="true" placeholder="Şifre Tekrar" />
+                        <label asp-for="Input.ConfirmPassword">Şifre Tekrar</label>
+                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger small d-block mt-1"></span>
+                    </div>
+                </div>
+
+                <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-klinik py-2">
+                    Kayıt Ol
+                </button>
+            </form>
+
+            @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+            {
+                <hr class="my-4" style="border-color: var(--klinik-sinir);" />
+                <div class="text-center">
+                    <p class="small text-muted mb-2">Başka bir hesap ile kayıt olun</p>
+                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="d-flex flex-wrap justify-content-center gap-2">
+                        @foreach (var provider in Model.ExternalLogins!)
+                        {
+                            <button type="submit" class="btn btn-outline-secondary btn-sm px-3" name="provider" value="@provider.Name" title="@provider.DisplayName hesabınızla giriş yapın">
+                                @provider.DisplayName
+                            </button>
+                        }
                     </form>
-                }
+                </div>
             }
-        </section>
+
+            <div class="text-center mt-4 pt-3 border-top small text-muted" style="border-color: var(--klinik-sinir) !important;">
+                Zaten hesabınız var mı?
+                <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" class="fw-semibold text-decoration-none" style="color: var(--klinik-ana);">
+                    Giriş Yap
+                </a>
+            </div>
+        </div>
     </div>
 </div>
 

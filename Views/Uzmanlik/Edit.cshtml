@@ -4,35 +4,46 @@
     ViewData["Title"] = "Uzmanlık Düzenle";
 }
 
-<div class="container mt-4">
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <div>
+            <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                Uzmanlık Alanları · Kayıt Düzenleme
+            </span>
+            <h1 class="h3 fw-bold mb-1">Uzmanlık Düzenle</h1>
+            <p class="text-muted small mb-0">
+                @Model.Ad
+            </p>
+        </div>
+        <span class="badge rounded-pill px-3 py-2 small fw-semibold sayisal-veri align-self-sm-start" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+            #@Model.Id
+        </span>
+    </div>
+</section>
 
-    <h1>Uzmanlık Düzenle</h1>
-
-    <div class="row">
-        <div class="col-md-6">
-
+<div class="row">
+    <div class="col-lg-6">
+        <div class="kart-klinik p-4 p-md-5">
             <form asp-action="Edit"
                   asp-route-id="@Model.Id"
                   method="post">
-
                 <input type="hidden" asp-for="Id" />
 
                 <partial name="_UzmanlikForm" model="Model" />
 
-                <button type="submit" class="btn btn-primary">
-                    Güncelle
-                </button>
+                <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top" style="border-color: var(--klinik-sinir) !important;">
+                    <button type="submit" class="btn btn-klinik px-4 py-2">
+                        Güncelle
+                    </button>
 
-                <a asp-action="Index"
-                   class="btn btn-secondary">
-                    İptal
-                </a>
-
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2">
+                        İptal
+                    </a>
+                </div>
             </form>
-
         </div>
     </div>
-
 </div>
 
 @section Scripts {

@@ -3,225 +3,193 @@
 
 @{
     ViewData["Title"] = "Randevu Yönetimi";
+    var randevuAdedi = Model.Count();
 }
 
-<div class="container mt-4">
-
-    <h1>Randevu Yönetimi</h1>
-
-    <p>
-        Klinik randevularını görüntüleyebilir,
-        bekleyen randevuları onaylayabilir
-        veya reddedebilirsiniz.
-    </p>
-
-    @if (TempData["Basarili"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["Basarili"]
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge rounded-pill px-3 py-1 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    Yönetim Paneli · Randevular
+                </span>
+                <span class="badge rounded-pill px-3 py-1 fw-semibold sayisal-veri" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+                    @randevuAdedi Kayıt
+                </span>
+            </div>
+            <h1 class="h3 fw-bold mb-1">Randevu Yönetimi</h1>
+            <p class="text-muted small mb-0">
+                Klinik randevularını görüntüleyebilir, bekleyen randevuları onaylayabilir veya reddedebilirsiniz.
+            </p>
         </div>
-    }
-
-    @if (TempData["Hata"] != null)
-    {
-        <div class="alert alert-danger">
-            @TempData["Hata"]
-        </div>
-    }
-
-    <div class="d-flex flex-wrap gap-2 mb-3">
-
-        <a asp-action="Index"
-           class="btn btn-outline-dark">
-            Tümü
-        </a>
-
-        <a asp-action="Index"
-           asp-route-durum="Bekliyor"
-           class="btn btn-outline-warning">
-            Bekleyenler
-        </a>
-
-        <a asp-action="Index"
-           asp-route-durum="Onaylandi"
-           class="btn btn-outline-primary">
-            Onaylananlar
-        </a>
-
-        <a asp-action="Index"
-           asp-route-durum="Reddedildi"
-           class="btn btn-outline-danger">
-            Reddedilenler
-        </a>
-
-        <a asp-action="Index"
-           asp-route-durum="Tamamlandi"
-           class="btn btn-outline-success">
-            Tamamlananlar
-        </a>
-
-        <a asp-action="Index"
-           asp-route-durum="IptalEdildi"
-           class="btn btn-outline-secondary">
-            İptal Edilenler
-        </a>
-
     </div>
+</section>
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            Görüntülenecek randevu bulunmamaktadır.
+@if (TempData["Basarili"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
+        @TempData["Basarili"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
+        @TempData["Hata"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+
+<section class="kart-klinik p-3 p-md-4 mb-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+        <span class="small fw-semibold text-muted">Durum Filtresi:</span>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-action="Index" class="btn btn-klinik btn-sm px-3">
+                Tümü
+            </a>
+
+            <a asp-action="Index" asp-route-durum="Bekliyor" class="btn btn-outline-warning btn-sm px-3 text-dark">
+                Bekleyenler
+            </a>
+
+            <a asp-action="Index" asp-route-durum="Onaylandi" class="btn btn-outline-primary btn-sm px-3">
+                Onaylananlar
+            </a>
+
+            <a asp-action="Index" asp-route-durum="Reddedildi" class="btn btn-outline-danger btn-sm px-3">
+                Reddedilenler
+            </a>
+
+            <a asp-action="Index" asp-route-durum="Tamamlandi" class="btn btn-outline-success btn-sm px-3">
+                Tamamlananlar
+            </a>
+
+            <a asp-action="Index" asp-route-durum="IptalEdildi" class="btn btn-outline-secondary btn-sm px-3">
+                İptal Edilenler
+            </a>
         </div>
-    }
-    else
-    {
+    </div>
+</section>
+
+@if (!Model.Any())
+{
+    <section class="kart-klinik p-5 text-center mb-4">
+        <span class="badge rounded-pill px-3 py-2 mb-2 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            Boş Liste
+        </span>
+        <h2 class="h5 fw-bold mb-2">Görüntülenecek randevu bulunmamaktadır.</h2>
+        <p class="text-muted small mb-0">
+            Seçili duruma ait randevu kaydı bulunamadı; diğer durum filtrelerine göz atabilirsiniz.
+        </p>
+    </section>
+}
+else
+{
+    <section class="kart-klinik p-3 p-md-4 mb-4">
         <div class="table-responsive">
-
-            <table class="table table-bordered table-striped align-middle">
-
-                <thead>
+            <table class="table table-hover align-middle mb-0">
+                <thead class="small text-muted" style="background-color: var(--klinik-zemin);">
                     <tr>
-                        <th>Hayvan</th>
-                        <th>Hayvan Sahibi</th>
-                        <th>Veteriner</th>
-                        <th>Hizmet</th>
-                        <th>Tarih</th>
-                        <th>Saat</th>
-                        <th>Ücret</th>
-                        <th>Not</th>
-                        <th>Durum</th>
-                        <th>İşlemler</th>
+                        <th class="py-3 px-3 rounded-start">Hayvan</th>
+                        <th class="py-3 px-3">Hayvan Sahibi</th>
+                        <th class="py-3 px-3">Veteriner</th>
+                        <th class="py-3 px-3">Hizmet</th>
+                        <th class="py-3 px-3">Tarih</th>
+                        <th class="py-3 px-3">Saat</th>
+                        <th class="py-3 px-3">Ücret</th>
+                        <th class="py-3 px-3">Not</th>
+                        <th class="py-3 px-3">Durum</th>
+                        <th class="py-3 px-3 text-end rounded-end">İşlemler</th>
                     </tr>
                 </thead>
-
-                <tbody>
-
+                <tbody class="small">
                     @foreach (var r in Model)
                     {
                         <tr>
-
-                            <td>@r.EvcilHayvan.Ad</td>
-
-                            <td>@r.EvcilHayvan.Sahip.Email</td>
-
-                            <td>
-                                @r.Veteriner.Ad
-                                @r.Veteriner.Soyad
+                            <td class="px-3 py-3 fw-semibold">@r.EvcilHayvan.Ad</td>
+                            <td class="px-3 py-3">@r.EvcilHayvan.Sahip.Email</td>
+                            <td class="px-3 py-3">@r.Veteriner.Ad @r.Veteriner.Soyad</td>
+                            <td class="px-3 py-3">@r.Hizmet.Ad</td>
+                            <td class="px-3 py-3 sayisal-veri text-nowrap">@r.BaslangicZamani.ToString("dd.MM.yyyy")</td>
+                            <td class="px-3 py-3 sayisal-veri text-nowrap">
+                                @r.BaslangicZamani.ToString("HH:mm") - @r.BitisZamani.ToString("HH:mm")
                             </td>
-
-                            <td>@r.Hizmet.Ad</td>
-
-                            <td>
-                                @r.BaslangicZamani.ToString("dd.MM.yyyy")
-                            </td>
-
-                            <td>
-                                @r.BaslangicZamani.ToString("HH:mm")
-                                -
-                                @r.BitisZamani.ToString("HH:mm")
-                            </td>
-
-                            <td>@r.Ucret.ToString("N2") TL</td>
-
-                            <td>@(r.Not ?? "-")</td>
-
-                            <td>
-
+                            <td class="px-3 py-3 sayisal-veri fw-bold text-nowrap" style="color: var(--klinik-ana);">@r.Ucret.ToString("N2") TL</td>
+                            <td class="px-3 py-3">@(r.Not ?? "-")</td>
+                            <td class="px-3 py-3 text-nowrap">
                                 @switch (r.Durum)
                                 {
                                     case RandevuDurumu.Bekliyor:
-                                        <span class="badge bg-warning text-dark">
-                                            Bekliyor
-                                        </span>
+                                        <span class="badge rounded-pill bg-warning text-dark px-3 py-2">Bekliyor</span>
                                         break;
 
                                     case RandevuDurumu.Onaylandi:
-                                        <span class="badge bg-primary">
-                                            Onaylandı
-                                        </span>
+                                        <span class="badge rounded-pill bg-primary px-3 py-2">Onaylandı</span>
                                         break;
 
                                     case RandevuDurumu.Reddedildi:
-                                        <span class="badge bg-danger">
-                                            Reddedildi
-                                        </span>
+                                        <span class="badge rounded-pill bg-danger px-3 py-2">Reddedildi</span>
                                         break;
 
                                     case RandevuDurumu.Tamamlandi:
-                                        <span class="badge bg-success">
-                                            Tamamlandı
-                                        </span>
+                                        <span class="badge rounded-pill bg-success px-3 py-2">Tamamlandı</span>
                                         break;
 
                                     case RandevuDurumu.IptalEdildi:
-                                        <span class="badge bg-secondary">
-                                            İptal Edildi
-                                        </span>
+                                        <span class="badge rounded-pill bg-secondary px-3 py-2">İptal Edildi</span>
                                         break;
 
                                     default:
-                                        <span class="badge bg-dark">
-                                            Bilinmiyor
-                                        </span>
+                                        <span class="badge rounded-pill bg-dark px-3 py-2">Bilinmiyor</span>
                                         break;
                                 }
-
                             </td>
-
-                            <td>
-
+                            <td class="px-3 py-3 text-end text-nowrap">
                                 @if (r.Durum == RandevuDurumu.Bekliyor)
                                 {
-                                    @if (r.BaslangicZamani > DateTime.Now)
-                                    {
-                                        <form asp-action="Onayla"
+                                    <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                        @if (r.BaslangicZamani > DateTime.Now)
+                                        {
+                                            <form asp-action="Onayla"
+                                                  asp-route-id="@r.Id"
+                                                  method="post"
+                                                  class="d-inline">
+                                                <button type="submit" class="btn btn-klinik btn-sm px-3">
+                                                    Onayla
+                                                </button>
+                                            </form>
+                                        }
+
+                                        <form asp-action="Reddet"
                                               asp-route-id="@r.Id"
                                               method="post"
-                                              class="d-inline">
-
-                                            <button type="submit"
-                                                    class="btn btn-success btn-sm mb-1">
-                                                Onayla
+                                              class="d-inline"
+                                              onsubmit="return confirm('Randevuyu reddetmek istediğinize emin misiniz?');">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm px-3">
+                                                Reddet
                                             </button>
-
                                         </form>
-                                    }
-
-                                    <form asp-action="Reddet"
-                                          asp-route-id="@r.Id"
-                                          method="post"
-                                          class="d-inline"
-                                          onsubmit="return confirm('Randevuyu reddetmek istediğinize emin misiniz?');">
-
-                                        <button type="submit"
-                                                class="btn btn-danger btn-sm mb-1">
-                                            Reddet
-                                        </button>
-
-                                    </form>
+                                    </div>
                                 }
                                 else
                                 {
                                     <span class="text-muted">-</span>
                                 }
-
                             </td>
-
                         </tr>
                     }
-
                 </tbody>
-
             </table>
-
         </div>
-    }
+    </section>
+}
 
+<div>
     <a asp-controller="Admin"
        asp-action="Index"
-       class="btn btn-secondary">
+       class="btn btn-outline-secondary px-4 py-2">
         Admin Paneline Dön
     </a>
-
 </div>

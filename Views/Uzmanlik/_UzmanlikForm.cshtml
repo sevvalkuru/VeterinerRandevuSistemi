@@ -1,19 +1,18 @@
 @model VeterinerRandevuSistemi.Models.Uzmanlik
 
-<div asp-validation-summary="ModelOnly"
-     class="text-danger"></div>
+<div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 shadow-sm border-0 small mb-4" role="alert"></div>
 
-<div class="mb-3">
-
-    <label asp-for="Ad" class="form-label">
-        Uzmanlık Adı
-    </label>
-
+<div class="p-3 p-md-4 rounded-3 border mb-2" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <label asp-for="Ad" class="form-label fw-semibold small mb-0" style="color: var(--klinik-metin);">
+            Uzmanlık Adı
+        </label>
+        <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            01
+        </span>
+    </div>
     <input asp-for="Ad"
-           class="form-control"
+           class="form-control bg-white"
            placeholder="Örneğin: Cerrahi" />
-
-    <span asp-validation-for="Ad"
-          class="text-danger"></span>
-
+    <span asp-validation-for="Ad" class="text-danger small d-block mt-1"></span>
 </div>

@@ -2,117 +2,128 @@
 
 @{
     ViewData["Title"] = "Evcil Hayvanlarım";
+    var hayvanSayisi = Model.Count();
 }
 
-<div class="container mt-4">
-
-    <h1>Evcil Hayvanlarım</h1>
-
-    <p>
-        Evcil hayvanlarınızı görüntüleyebilir,
-        yeni hayvan ekleyebilir ve bilgilerini düzenleyebilirsiniz.
-    </p>
-
-    @if (TempData["Basarili"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["Basarili"]
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge rounded-pill px-3 py-1 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    Dostlarım · Profil Yönetimi
+                </span>
+                <span class="badge rounded-pill px-3 py-1 fw-semibold sayisal-veri" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+                    @hayvanSayisi Kayıt
+                </span>
+            </div>
+            <h1 class="h3 fw-bold mb-1">Evcil Hayvanlarım</h1>
+            <p class="text-muted small mb-0">
+                Evcil hayvanlarınızı görüntüleyebilir, yeni hayvan ekleyebilir ve bilgilerini düzenleyebilirsiniz.
+            </p>
         </div>
-    }
+        <a asp-action="Create" class="btn btn-klinik px-4 py-2 text-nowrap">
+            + Yeni Evcil Hayvan Ekle
+        </a>
+    </div>
+</section>
 
-    @if (TempData["Hata"] != null)
-    {
-        <div class="alert alert-danger">
-            @TempData["Hata"]
-        </div>
-    }
+@if (TempData["Basarili"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
+        @TempData["Basarili"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
 
-    <a asp-action="Create"
-       class="btn btn-success mb-3">
-        Yeni Evcil Hayvan Ekle
-    </a>
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
+        @TempData["Hata"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            Henüz kayıtlı evcil hayvanınız bulunmamaktadır.
-        </div>
-    }
-    else
-    {
+@if (!Model.Any())
+{
+    <section class="kart-klinik p-5 text-center mb-4">
+        <span class="badge rounded-pill px-3 py-2 mb-2 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            Boş Liste
+        </span>
+        <h2 class="h5 fw-bold mb-2">Henüz kayıtlı evcil hayvanınız bulunmamaktadır.</h2>
+        <p class="text-muted small mb-4">
+            Randevu oluşturmak ve aşı/muayene kayıtlarını takip etmek için ilk evcil hayvanınızı ekleyin.
+        </p>
+        <a asp-action="Create" class="btn btn-klinik px-4 py-2">
+            Yeni Evcil Hayvan Ekle
+        </a>
+    </section>
+}
+else
+{
+    <section class="kart-klinik p-3 p-md-4 mb-4">
         <div class="table-responsive">
-
-            <table class="table table-bordered table-striped">
-
-                <thead>
+            <table class="table table-hover align-middle mb-0">
+                <thead class="small text-muted" style="background-color: var(--klinik-zemin);">
                     <tr>
-                        <th>Hayvan Adı</th>
-                        <th>Tür</th>
-                        <th>Irk</th>
-                        <th>Doğum Tarihi</th>
-                        <th>Kilo</th>
-                        <th>İşlemler</th>
+                        <th class="py-3 px-3 rounded-start">Hayvan Adı</th>
+                        <th class="py-3 px-3">Tür</th>
+                        <th class="py-3 px-3">Irk</th>
+                        <th class="py-3 px-3">Doğum Tarihi</th>
+                        <th class="py-3 px-3">Kilo</th>
+                        <th class="py-3 px-3 text-end rounded-end">İşlemler</th>
                     </tr>
                 </thead>
-
-                <tbody>
-
+                <tbody class="small">
                     @foreach (var hayvan in Model)
                     {
                         <tr>
-                            <td>@hayvan.Ad</td>
-                            <td>@hayvan.Tur</td>
-                            <td>@hayvan.Irk</td>
+                            <td class="px-3 py-3 fw-semibold">@hayvan.Ad</td>
+                            <td class="px-3 py-3">@hayvan.Tur</td>
+                            <td class="px-3 py-3">@hayvan.Irk</td>
+                            <td class="px-3 py-3 sayisal-veri text-nowrap">@hayvan.DogumTarihi.ToString("dd.MM.yyyy")</td>
+                            <td class="px-3 py-3 sayisal-veri fw-semibold text-nowrap" style="color: var(--klinik-ana);">@hayvan.Kilo.ToString("0.##") kg</td>
+                            <td class="px-3 py-3 text-end text-nowrap">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                    <a asp-action="Edit"
+                                       asp-route-id="@hayvan.Id"
+                                       class="btn btn-klinik btn-sm px-3">
+                                        Düzenle
+                                    </a>
 
-                            <td>
-                                @hayvan.DogumTarihi.ToString("dd.MM.yyyy")
-                            </td>
+                                    <a asp-controller="SaglikGecmisi"
+                                       asp-action="AsiGecmisi"
+                                       asp-route-id="@hayvan.Id"
+                                       class="btn btn-outline-success btn-sm px-3">
+                                        Aşı Geçmişi
+                                    </a>
 
-                            <td>
-                                @hayvan.Kilo.ToString("0.##") kg
-                            </td>
+                                    <a asp-controller="SaglikGecmisi"
+                                       asp-action="MuayeneGecmisi"
+                                       asp-route-id="@hayvan.Id"
+                                       class="btn btn-outline-primary btn-sm px-3">
+                                        Muayene Geçmişi
+                                    </a>
 
-                            <td>
-                                <a asp-action="Edit"
-                                   asp-route-id="@hayvan.Id"
-                                   class="btn btn-primary btn-sm">
-                                    Düzenle
-                                </a>
-
-                            <a asp-controller="SaglikGecmisi"
-                                asp-action="AsiGecmisi"
-                                asp-route-id="@hayvan.Id"
-                                class="btn btn-success btn-sm">
-                                Aşı Geçmişi
-                            </a>
-
-                            <a asp-controller="SaglikGecmisi"
-                                asp-action="MuayeneGecmisi"
-                                asp-route-id="@hayvan.Id"
-                                class="btn btn-info btn-sm">
-                                 Muayene Geçmişi
-                            </a>
-
-                                <a asp-action="Delete"
-                                   asp-route-id="@hayvan.Id"
-                                   class="btn btn-danger btn-sm">
-                                    Sil
-                                </a>
+                                    <a asp-action="Delete"
+                                       asp-route-id="@hayvan.Id"
+                                       class="btn btn-outline-danger btn-sm px-3">
+                                        Sil
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     }
-
                 </tbody>
-
             </table>
-
         </div>
-    }
+    </section>
+}
 
+<div>
     <a asp-controller="Uye"
        asp-action="Index"
-       class="btn btn-secondary">
+       class="btn btn-outline-secondary px-4 py-2">
         Üye Paneline Dön
     </a>
-
 </div>

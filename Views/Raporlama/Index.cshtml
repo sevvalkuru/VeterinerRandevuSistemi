@@ -41,394 +41,289 @@
     };
 }
 
-<div class="container mt-4">
-
-    <h1>Klinik İstatistikleri ve Raporlama</h1>
-
-    <p class="text-muted">
-        Klinik faaliyetlerini, randevuları,
-        veteriner performansını ve hizmet
-        tutarlarını inceleyebilirsiniz.
-    </p>
-
-    @if (TempData["Hata"] != null)
-    {
-        <div class="alert alert-danger">
-            @TempData["Hata"]
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <div>
+            <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                Analitik ve Raporlama
+            </span>
+            <h1 class="h3 fw-bold mb-1">Klinik İstatistikleri ve Raporlama</h1>
+            <p class="text-muted small mb-0">
+                Klinik faaliyetlerini, randevuları, veteriner performansını ve hizmet tutarlarını inceleyebilirsiniz.
+            </p>
         </div>
-    }
+        <span class="badge rounded-pill px-3 py-2 small fw-semibold sayisal-veri align-self-sm-start" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+            @tr.TextInfo.ToTitleCase(tr.DateTimeFormat.GetMonthName(DateTime.Today.Month)) @DateTime.Today.Year
+        </span>
+    </div>
+</section>
 
-    <h3 class="mt-4 mb-3">
-        Genel Sistem İstatistikleri
-    </h3>
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0 mb-4" role="alert">
+        @TempData["Hata"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
 
-    <div class="row g-3 mb-4">
-
-        <div class="col-md-3">
-            <div class="card h-100 border-primary">
-                <div class="card-body">
-                    <h6>Toplam Kullanıcı</h6>
-                    <h2 class="text-primary">
-                        @Model.ToplamKullanici
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card h-100 border-primary">
-                <div class="card-body">
-                    <h6>Toplam Üye</h6>
-                    <h2 class="text-primary">
-                        @Model.ToplamUye
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card h-100 border-success">
-                <div class="card-body">
-                    <h6>Aktif Veteriner</h6>
-                    <h2 class="text-success">
-                        @Model.AktifVeteriner
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card h-100 border-info">
-                <div class="card-body">
-                    <h6>Kayıtlı Evcil Hayvan</h6>
-                    <h2 class="text-info">
-                        @Model.ToplamEvcilHayvan
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h6>Toplam Klinik</h6>
-                    <h2>@Model.ToplamKlinik</h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h6>Aktif Hizmet</h6>
-                    <h2>@Model.AktifHizmet</h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h6>Toplam Aşı Kaydı</h6>
-                    <h2>@Model.ToplamAsiKaydi</h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h6>Toplam Muayene Kaydı</h6>
-                    <h2>@Model.ToplamMuayeneKaydi</h2>
-                </div>
-            </div>
-        </div>
-
+<section class="mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 fw-bold mb-0">Genel Sistem İstatistikleri</h2>
+        <span class="badge rounded-pill px-3 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            01 · Genel Özet
+        </span>
     </div>
 
-    <hr />
+    <div class="row g-3 g-md-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="kart-klinik p-4 h-100">
+                <div class="small text-muted mb-1">Toplam Kullanıcı</div>
+                <div class="h3 fw-bold sayisal-veri mb-0" style="color: var(--klinik-ana);">@Model.ToplamKullanici</div>
+            </div>
+        </div>
 
-    <h3 class="mt-4">
-        Randevu ve Hizmet Raporları
-    </h3>
+        <div class="col-sm-6 col-lg-3">
+            <div class="kart-klinik p-4 h-100">
+                <div class="small text-muted mb-1">Toplam Üye</div>
+                <div class="h3 fw-bold sayisal-veri mb-0" style="color: var(--klinik-ana);">@Model.ToplamUye</div>
+            </div>
+        </div>
 
-    <div class="card mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="kart-klinik p-4 h-100">
+                <div class="small text-muted mb-1">Aktif Veteriner</div>
+                <div class="h3 fw-bold sayisal-veri mb-0 text-success">@Model.AktifVeteriner</div>
+            </div>
+        </div>
 
-        <div class="card-body">
+        <div class="col-sm-6 col-lg-3">
+            <div class="kart-klinik p-4 h-100">
+                <div class="small text-muted mb-1">Kayıtlı Evcil Hayvan</div>
+                <div class="h3 fw-bold sayisal-veri mb-0 text-info">@Model.ToplamEvcilHayvan</div>
+            </div>
+        </div>
 
-            <form asp-action="Index"
-                  method="get"
-                  class="row g-3 align-items-end">
+        <div class="col-sm-6 col-lg-3">
+            <div class="kart-klinik p-4 h-100">
+                <div class="small text-muted mb-1">Toplam Klinik</div>
+                <div class="h3 fw-bold sayisal-veri mb-0">@Model.ToplamKlinik</div>
+            </div>
+        </div>
 
-                <div class="col-md-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="kart-klinik p-4 h-100">
+                <div class="small text-muted mb-1">Aktif Hizmet</div>
+                <div class="h3 fw-bold sayisal-veri mb-0">@Model.AktifHizmet</div>
+            </div>
+        </div>
 
-                    <label class="form-label">
-                        Başlangıç Tarihi
-                    </label>
+        <div class="col-sm-6 col-lg-3">
+            <div class="kart-klinik p-4 h-100">
+                <div class="small text-muted mb-1">Toplam Aşı Kaydı</div>
+                <div class="h3 fw-bold sayisal-veri mb-0">@Model.ToplamAsiKaydi</div>
+            </div>
+        </div>
 
-                    <input type="date"
-                           name="baslangicTarihi"
-                           value="@Model.BaslangicTarihi?.ToString("yyyy-MM-dd")"
-                           class="form-control" />
+        <div class="col-sm-6 col-lg-3">
+            <div class="kart-klinik p-4 h-100">
+                <div class="small text-muted mb-1">Toplam Muayene Kaydı</div>
+                <div class="h3 fw-bold sayisal-veri mb-0">@Model.ToplamMuayeneKaydi</div>
+            </div>
+        </div>
+    </div>
+</section>
 
-                </div>
+<section class="mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 fw-bold mb-0">Randevu ve Hizmet Raporları</h2>
+        <span class="badge rounded-pill px-3 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            02 · Dönemsel Analiz
+        </span>
+    </div>
 
-                <div class="col-md-4">
+    <div class="kart-klinik p-4 p-md-5 mb-4">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="baslangicTarihi" class="form-label fw-semibold small" style="color: var(--klinik-metin);">Başlangıç Tarihi</label>
+                <input type="date"
+                       id="baslangicTarihi"
+                       name="baslangicTarihi"
+                       value="@Model.BaslangicTarihi?.ToString("yyyy-MM-dd")"
+                       class="form-control bg-white sayisal-veri" />
+            </div>
 
-                    <label class="form-label">
-                        Bitiş Tarihi
-                    </label>
+            <div class="col-md-4">
+                <label for="bitisTarihi" class="form-label fw-semibold small" style="color: var(--klinik-metin);">Bitiş Tarihi</label>
+                <input type="date"
+                       id="bitisTarihi"
+                       name="bitisTarihi"
+                       value="@Model.BitisTarihi?.ToString("yyyy-MM-dd")"
+                       class="form-control bg-white sayisal-veri" />
+            </div>
 
-                    <input type="date"
-                           name="bitisTarihi"
-                           value="@Model.BitisTarihi?.ToString("yyyy-MM-dd")"
-                           class="form-control" />
-
-                </div>
-
-                <div class="col-md-4">
-
-                    <button type="submit"
-                            class="btn btn-primary">
+            <div class="col-md-4">
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-klinik px-4 py-2">
                         Raporu Filtrele
                     </button>
-
-                    <a asp-action="Index"
-                       class="btn btn-secondary">
+                    <a asp-action="Index" class="btn btn-klinik-ikincil px-4 py-2">
                         Temizle
                     </a>
-
                 </div>
+            </div>
+        </form>
 
-            </form>
-
-            <small class="text-muted d-block mt-3">
-                Tarih filtresi yalnızca randevu,
-                veteriner ve hizmet raporlarını etkiler.
-                Genel sistem istatistikleri tüm kayıtları gösterir.
-            </small>
-
-        </div>
-
+        <small class="text-muted d-block mt-3 pt-2 border-top" style="border-color: var(--klinik-sinir) !important;">
+            Tarih filtresi yalnızca randevu, veteriner ve hizmet raporlarını etkiler. Genel sistem istatistikleri tüm kayıtları gösterir.
+        </small>
     </div>
 
-    <div class="row g-3 mb-4">
-
+    <div class="row g-3 g-md-4 mb-4">
         <div class="col-md-4">
-
-            <div class="card h-100 border-primary">
-
-                <div class="card-body">
-
-                    <h6>Toplam Randevu</h6>
-
-                    <h2 class="text-primary">
-                        @Model.ToplamRandevu
-                    </h2>
-
-                </div>
-
+            <div class="kart-klinik p-4 h-100">
+                <div class="small text-muted mb-1">Toplam Randevu</div>
+                <div class="h3 fw-bold sayisal-veri mb-0" style="color: var(--klinik-ana);">@Model.ToplamRandevu</div>
             </div>
-
         </div>
 
         <div class="col-md-4">
-
-            <div class="card h-100 border-success">
-
-                <div class="card-body">
-
-                    <h6>Tamamlanan Randevu</h6>
-
-                    <h2 class="text-success">
-                        @Model.TamamlananRandevu
-                    </h2>
-
-                    <small>
-                        Tüm randevulara oranı:
-                        %@Model.TamamlanmaOrani.ToString("N2", tr)
-                    </small>
-
-                </div>
-
+            <div class="kart-klinik p-4 h-100">
+                <div class="small text-muted mb-1">Tamamlanan Randevu</div>
+                <div class="h3 fw-bold sayisal-veri mb-1 text-success">@Model.TamamlananRandevu</div>
+                <small class="text-muted sayisal-veri">
+                    Tüm randevulara oranı: %@Model.TamamlanmaOrani.ToString("N2", tr)
+                </small>
             </div>
-
         </div>
 
         <div class="col-md-4">
-
-            <div class="card h-100 border-success">
-
-                <div class="card-body">
-
-                    <h6>Tamamlanan Hizmet Tutarı</h6>
-
-                    <h2 class="text-success">
-                        @Model.ToplamGelir.ToString("N2", tr) TL
-                    </h2>
-
-                    <small>
-                        Tamamlanan randevuların ücret toplamıdır.
-                    </small>
-
-                </div>
-
+            <div class="kart-klinik p-4 h-100">
+                <div class="small text-muted mb-1">Tamamlanan Hizmet Tutarı</div>
+                <div class="h3 fw-bold sayisal-veri mb-1 text-success">@Model.ToplamGelir.ToString("N2", tr) TL</div>
+                <small class="text-muted">
+                    Tamamlanan randevuların ücret toplamıdır.
+                </small>
             </div>
-
         </div>
-
     </div>
 
-    <div class="card mb-4">
-
-        <div class="card-header">
-
-            <strong>Randevu Durumlarının Dağılımı</strong>
-
+    <div class="kart-klinik p-4 p-md-5 mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="border-color: var(--klinik-sinir) !important;">
+            <h3 class="h6 fw-bold mb-0" style="color: var(--klinik-ana);">
+                Randevu Durumlarının Dağılımı
+            </h3>
+            <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri text-muted" style="background-color: var(--klinik-zemin);">
+                @Model.ToplamRandevu Toplam
+            </span>
         </div>
 
-        <div class="card-body">
+        @foreach (var durum in durumlar)
+        {
+            var yuzde = Model.ToplamRandevu == 0
+                ? 0
+                : durum.Sayi * 100.0 / Model.ToplamRandevu;
 
-            @foreach (var durum in durumlar)
-            {
-                var yuzde = Model.ToplamRandevu == 0
-                    ? 0
-                    : durum.Sayi * 100.0 /
-                      Model.ToplamRandevu;
+            <div class="mb-3 last-child-no-margin">
+                <div class="d-flex justify-content-between align-items-center small mb-1">
+                    <strong>@durum.Ad</strong>
+                    <span class="sayisal-veri text-muted">
+                        @durum.Sayi randevu (%@yuzde.ToString("N1", tr))
+                    </span>
+                </div>
 
-                <div class="mb-3">
-
-                    <div class="d-flex justify-content-between mb-1">
-
-                        <strong>@durum.Ad</strong>
-
-                        <span>
-                            @durum.Sayi randevu
-                            (%@yuzde.ToString("N1", tr))
-                        </span>
-
+                <div class="progress rounded-pill shadow-sm"
+                     style="height: 22px; background-color: var(--klinik-zemin);"
+                     role="progressbar"
+                     aria-label="@durum.Ad"
+                     aria-valuenow="@yuzde.ToString("0.##", CultureInfo.InvariantCulture)"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                    <div class="progress-bar @durum.Renk"
+                         style="width: @(yuzde.ToString("0.##", CultureInfo.InvariantCulture))%">
                     </div>
-
-                    <div class="progress"
-                         style="height: 24px;"
-                         role="progressbar"
-                         aria-label="@durum.Ad"
-                         aria-valuenow="@yuzde.ToString("0.##", CultureInfo.InvariantCulture)"
-                         aria-valuemin="0"
-                         aria-valuemax="100">
-
-                        <div class="progress-bar @durum.Renk"
-                             style="width: @(yuzde.ToString("0.##", CultureInfo.InvariantCulture))%">
-
-                        </div>
-
-                    </div>
-
                 </div>
-            }
-
-        </div>
-
+            </div>
+        }
     </div>
+</section>
 
-    <h3 class="mt-4">Veteriner Performans Raporu</h3>
+<section class="kart-klinik p-3 p-md-4 mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 fw-bold mb-0">Veteriner Performans Raporu</h2>
+        <span class="badge rounded-pill px-3 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            03 · Hekim Tablosu
+        </span>
+    </div>
 
     <div class="table-responsive">
-
-        <table class="table table-bordered table-striped align-middle">
-
-            <thead>
-
+        <table class="table table-hover align-middle mb-0">
+            <thead class="small text-muted" style="background-color: var(--klinik-zemin);">
                 <tr>
-                    <th>Veteriner</th>
-                    <th>Toplam Randevu</th>
-                    <th>Tamamlanan</th>
-                    <th>İptal Edilen</th>
-                    <th>Reddedilen</th>
-                    <th>Hizmet Tutarı</th>
+                    <th class="py-3 px-3 rounded-start">Veteriner</th>
+                    <th class="py-3 px-3">Toplam Randevu</th>
+                    <th class="py-3 px-3">Tamamlanan</th>
+                    <th class="py-3 px-3">İptal Edilen</th>
+                    <th class="py-3 px-3">Reddedilen</th>
+                    <th class="py-3 px-3 text-end rounded-end">Hizmet Tutarı</th>
                 </tr>
-
             </thead>
-
-            <tbody>
-
+            <tbody class="small">
                 @foreach (var v in Model.VeterinerRaporlari)
                 {
                     <tr>
-
-                        <td>@v.VeterinerAdi</td>
-
-                        <td>@v.ToplamRandevu</td>
-
-                        <td>
-                            <span class="badge bg-success">
-                                @v.TamamlananRandevu
-                            </span>
+                        <td class="px-3 py-3 fw-semibold">@v.VeterinerAdi</td>
+                        <td class="px-3 py-3 sayisal-veri">@v.ToplamRandevu</td>
+                        <td class="px-3 py-3">
+                            <span class="badge rounded-pill bg-success px-3 py-2 sayisal-veri">@v.TamamlananRandevu</span>
                         </td>
-
-                        <td>@v.IptalEdilenRandevu</td>
-
-                        <td>@v.ReddedilenRandevu</td>
-
-                        <td>
-                            @v.Gelir.ToString("N2", tr) TL
-                        </td>
-
+                        <td class="px-3 py-3 sayisal-veri">@v.IptalEdilenRandevu</td>
+                        <td class="px-3 py-3 sayisal-veri">@v.ReddedilenRandevu</td>
+                        <td class="px-3 py-3 sayisal-veri fw-bold text-end text-nowrap" style="color: var(--klinik-ana);">@v.Gelir.ToString("N2", tr) TL</td>
                     </tr>
                 }
-
             </tbody>
-
         </table>
+    </div>
+</section>
 
+<section class="kart-klinik p-3 p-md-4 mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 fw-bold mb-0">Hizmet Bazında Rapor</h2>
+        <span class="badge rounded-pill px-3 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            04 · Hizmet Tablosu
+        </span>
     </div>
 
-    <h3 class="mt-4">Hizmet Bazında Rapor</h3>
-
     <div class="table-responsive">
-
-        <table class="table table-bordered table-striped align-middle">
-
-            <thead>
-
+        <table class="table table-hover align-middle mb-0">
+            <thead class="small text-muted" style="background-color: var(--klinik-zemin);">
                 <tr>
-                    <th>Hizmet</th>
-                    <th>Toplam Randevu</th>
-                    <th>Tamamlanan Randevu</th>
-                    <th>Hizmet Tutarı</th>
+                    <th class="py-3 px-3 rounded-start">Hizmet</th>
+                    <th class="py-3 px-3">Toplam Randevu</th>
+                    <th class="py-3 px-3">Tamamlanan Randevu</th>
+                    <th class="py-3 px-3 text-end rounded-end">Hizmet Tutarı</th>
                 </tr>
-
             </thead>
-
-            <tbody>
-
+            <tbody class="small">
                 @foreach (var h in Model.HizmetRaporlari)
                 {
                     <tr>
-
-                        <td>@h.HizmetAdi</td>
-
-                        <td>@h.ToplamRandevu</td>
-
-                        <td>@h.TamamlananRandevu</td>
-
-                        <td>
-                            @h.Gelir.ToString("N2", tr) TL
-                        </td>
-
+                        <td class="px-3 py-3 fw-semibold">@h.HizmetAdi</td>
+                        <td class="px-3 py-3 sayisal-veri">@h.ToplamRandevu</td>
+                        <td class="px-3 py-3 sayisal-veri">@h.TamamlananRandevu</td>
+                        <td class="px-3 py-3 sayisal-veri fw-bold text-end text-nowrap" style="color: var(--klinik-ana);">@h.Gelir.ToString("N2", tr) TL</td>
                     </tr>
                 }
-
             </tbody>
-
         </table>
-
     </div>
+</section>
 
+<div>
     <a asp-controller="Admin"
        asp-action="Index"
-       class="btn btn-secondary mt-3 mb-4">
+       class="btn btn-klinik-ikincil px-4 py-2">
         Admin Paneline Dön
     </a>
-
 </div>

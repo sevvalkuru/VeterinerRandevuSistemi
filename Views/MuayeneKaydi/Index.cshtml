@@ -2,111 +2,119 @@
 
 @{
     ViewData["Title"] = "Muayene Kayıtları";
+    var kayitSayisi = Model.Count();
 }
 
-<div class="container mt-4">
-
-    <h1>Muayene Kayıtları</h1>
-
-    <p>
-        Hastalarınıza ait muayene, teşhis ve
-        tedavi kayıtlarını yönetebilirsiniz.
-    </p>
-
-    @if (TempData["Basarili"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["Basarili"]
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge rounded-pill px-3 py-1 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    Hekim Ajandası · Klinik Kayıtlar
+                </span>
+                <span class="badge rounded-pill px-3 py-1 fw-semibold sayisal-veri" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+                    @kayitSayisi Kayıt
+                </span>
+            </div>
+            <h1 class="h3 fw-bold mb-1">Muayene Kayıtları</h1>
+            <p class="text-muted small mb-0">
+                Hastalarınıza ait muayene, teşhis ve tedavi kayıtlarını yönetebilirsiniz.
+            </p>
         </div>
-    }
+        @if (ViewBag.UygunRandevuVar == true)
+        {
+            <a asp-action="Create" class="btn btn-klinik px-4 py-2 text-nowrap">
+                + Yeni Muayene Kaydı Ekle
+            </a>
+        }
+    </div>
+</section>
 
-    @if (TempData["Hata"] != null)
-    {
-        <div class="alert alert-danger">
-            @TempData["Hata"]
-        </div>
-    }
+@if (TempData["Basarili"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0 mb-4" role="alert">
+        @TempData["Basarili"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
 
-    @if (ViewBag.UygunRandevuVar == true)
-    {
-        <a asp-action="Create"
-           class="btn btn-success mb-3">
-            Yeni Muayene Kaydı Ekle
-        </a>
-    }
-    else
-    {
-        <div class="alert alert-warning">
-            Muayene kaydı oluşturabilmek için
-            tamamlanmış ve henüz muayene kaydı
-            oluşturulmamış bir randevunuz olmalıdır.
-        </div>
-    }
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0 mb-4" role="alert">
+        @TempData["Hata"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            Henüz muayene kaydı bulunmamaktadır.
-        </div>
-    }
-    else
-    {
+@if (ViewBag.UygunRandevuVar != true)
+{
+    <div class="alert alert-warning rounded-3 shadow-sm border-0 small mb-4" role="alert">
+        Muayene kaydı oluşturabilmek için tamamlanmış ve henüz muayene kaydı oluşturulmamış bir randevunuz olmalıdır.
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <section class="kart-klinik p-5 text-center mb-4">
+        <span class="badge rounded-pill px-3 py-2 mb-2 fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            Boş Liste
+        </span>
+        <h2 class="h5 fw-bold mb-2">Henüz muayene kaydı bulunmamaktadır.</h2>
+        <p class="text-muted small mb-0">
+            Tamamlanmış randevularınız için teşhis ve tedavi kayıtları oluşturduğunuzda burada listelenecektir.
+        </p>
+    </section>
+}
+else
+{
+    <section class="kart-klinik p-3 p-md-4 mb-4">
         <div class="table-responsive">
-
-            <table class="table table-bordered table-striped">
-
-                <thead>
+            <table class="table table-hover align-middle mb-0">
+                <thead class="small text-muted" style="background-color: var(--klinik-zemin);">
                     <tr>
-                        <th>Hasta</th>
-                        <th>Hizmet</th>
-                        <th>Randevu Tarihi</th>
-                        <th>Teşhis</th>
-                        <th>İşlemler</th>
+                        <th class="py-3 px-3 rounded-start">Hasta</th>
+                        <th class="py-3 px-3">Hizmet</th>
+                        <th class="py-3 px-3">Randevu Tarihi</th>
+                        <th class="py-3 px-3">Teşhis</th>
+                        <th class="py-3 px-3 text-end rounded-end">İşlemler</th>
                     </tr>
                 </thead>
-
-                <tbody>
+                <tbody class="small">
                     @foreach (var kayit in Model)
                     {
                         <tr>
-                            <td>@kayit.Randevu.EvcilHayvan.Ad</td>
+                            <td class="px-3 py-3 fw-semibold">@kayit.Randevu.EvcilHayvan.Ad</td>
+                            <td class="px-3 py-3">@kayit.Randevu.Hizmet.Ad</td>
+                            <td class="px-3 py-3 sayisal-veri text-nowrap">@kayit.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td class="px-3 py-3">@(kayit.Teshis ?? "-")</td>
+                            <td class="px-3 py-3 text-end text-nowrap">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                    <a asp-action="Details"
+                                       asp-route-id="@kayit.Id"
+                                       class="btn btn-outline-primary btn-sm px-3">
+                                        Detaylar
+                                    </a>
 
-                            <td>@kayit.Randevu.Hizmet.Ad</td>
-
-                            <td>
-                                @kayit.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
-                            </td>
-
-                            <td>
-                                @(kayit.Teshis ?? "-")
-                            </td>
-
-                            <td>
-                                <a asp-action="Details"
-                                   asp-route-id="@kayit.Id"
-                                   class="btn btn-info btn-sm">
-                                    Detaylar
-                                </a>
-
-                                <a asp-action="Edit"
-                                   asp-route-id="@kayit.Id"
-                                   class="btn btn-primary btn-sm">
-                                    Düzenle
-                                </a>
+                                    <a asp-action="Edit"
+                                       asp-route-id="@kayit.Id"
+                                       class="btn btn-klinik btn-sm px-3">
+                                        Düzenle
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     }
                 </tbody>
-
             </table>
-
         </div>
-    }
+    </section>
+}
 
+<div>
     <a asp-controller="VeterinerPanel"
        asp-action="Index"
-       class="btn btn-secondary">
+       class="btn btn-outline-secondary px-4 py-2">
         Veteriner Paneline Dön
     </a>
-
 </div>

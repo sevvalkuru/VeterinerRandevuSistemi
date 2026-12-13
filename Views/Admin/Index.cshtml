@@ -2,111 +2,169 @@
     ViewData["Title"] = "Admin Paneli";
 }
 
-<div class="container mt-4">
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <span class="badge rounded-pill px-3 py-1 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    Sistem Yönetimi
+                </span>
+                <span class="badge rounded-pill px-3 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+                    6 Aktif Modül
+                </span>
+            </div>
+            <h1 class="h3 fw-bold mb-1">Admin Paneli</h1>
+            <p class="text-muted small mb-0">
+                Veteriner Kliniği Yönetim Sistemi · Klinik, kadro, randevu ve rapor modülleri
+            </p>
+        </div>
+        <div class="col-lg-5">
+            <div class="p-3 rounded-3" style="background-color: var(--klinik-acik); border: 1px solid var(--klinik-sinir);">
+                <div class="small fw-bold text-uppercase mb-1" style="color: var(--klinik-ana); letter-spacing: 0.04em;">
+                    OTURUM BİLGİSİ
+                </div>
+                <div class="small" style="color: var(--klinik-metin);">
+                    Yönetici paneline hoş geldiniz, <strong class="sayisal-veri">@User.Identity?.Name</strong>!
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <h1>Admin Paneli</h1>
-
-    <div class="alert alert-success">
-        Yönetici paneline hoş geldiniz,
-        @User.Identity?.Name!
+<div class="row g-4">
+    <div class="col-md-6 col-lg-4">
+        <section class="kart-klinik p-4 h-100 d-flex flex-column position-relative overflow-hidden">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <span class="badge rounded-pill px-3 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    01 · Klinik
+                </span>
+                <span class="small fw-semibold text-muted">
+                    Kurum
+                </span>
+            </div>
+            <h2 class="h5 fw-bold mb-1">Klinik Yönetimi</h2>
+            <p class="text-muted small mb-4">
+                Klinik bilgileri ve çalışma saatleri.
+            </p>
+            <div class="d-grid mt-auto">
+                <a asp-controller="Klinik" asp-action="Index" class="btn btn-klinik py-2">
+                    Klinik Yönetimine Git
+                </a>
+            </div>
+        </section>
     </div>
 
-    <p>
-        Veteriner Kliniği Yönetim Sistemi
-    </p>
-
-    <div class="row g-3">
-
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Klinik Yönetimi</h5>
-                    <p>Klinik bilgileri ve çalışma saatleri.</p>
-                    <a asp-controller="Klinik"
-                       asp-action="Index"
-                       class="btn btn-primary">
-                       Klinik Yönetimine Git
-                    </a>
-                </div>
+    <div class="col-md-6 col-lg-4">
+        <section class="kart-klinik p-4 h-100 d-flex flex-column position-relative overflow-hidden">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <span class="badge rounded-pill px-3 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    02 · Hizmet
+                </span>
+                <span class="small fw-semibold text-muted">
+                    Katalog
+                </span>
             </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Hizmet Yönetimi</h5>
-                    <p>Hizmet, süre ve ücret işlemleri.</p>
-                    <a asp-controller="Hizmet"
-   asp-action="Index"
-   class="btn btn-primary">
-    Hizmet Yönetimine Git
-</a>
-                </div>
+            <h2 class="h5 fw-bold mb-1">Hizmet Yönetimi</h2>
+            <p class="text-muted small mb-4">
+                Hizmet, süre ve ücret işlemleri.
+            </p>
+            <div class="d-grid mt-auto">
+                <a asp-controller="Hizmet" asp-action="Index" class="btn btn-klinik py-2">
+                    Hizmet Yönetimine Git
+                </a>
             </div>
-        </div>
+        </section>
+    </div>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Veteriner Yönetimi</h5>
-                    <p>Veteriner hekim ve uzmanlık işlemleri.</p>
-                    <a asp-controller="Veteriner"
-   asp-action="Index"
-   class="btn btn-primary mb-2">
-    Veteriner Yönetimine Git
-</a>
-                    <a asp-controller="Uzmanlik"
-   asp-action="Index"
-   class="btn btn-primary">
-    Uzmanlık Yönetimine Git
-</a>
-
-                </div>
+    <div class="col-md-6 col-lg-4">
+        <section class="kart-klinik p-4 h-100 d-flex flex-column position-relative overflow-hidden">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <span class="badge rounded-pill px-3 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    03 · Kadro
+                </span>
+                <span class="small fw-semibold text-muted">
+                    Ekip
+                </span>
             </div>
-        </div>
+            <h2 class="h5 fw-bold mb-1">Veteriner Yönetimi</h2>
+            <p class="text-muted small mb-4">
+                Veteriner hekim ve uzmanlık işlemleri.
+            </p>
+            <div class="d-grid gap-2 mt-auto">
+                <a asp-controller="Veteriner" asp-action="Index" class="btn btn-klinik py-2">
+                    Veteriner Yönetimine Git
+                </a>
+                <a asp-controller="Uzmanlik" asp-action="Index" class="btn btn-klinik py-2">
+                    Uzmanlık Yönetimine Git
+                </a>
+            </div>
+        </section>
+    </div>
 
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Randevu Yönetimi</h5>
-                    <p>Randevu onay ve takip işlemleri.</p>
-                    <a asp-controller="AdminRandevu"
-                    asp-action="Index"
-                    class="btn btn-primary">
+    <div class="col-md-6 col-lg-4">
+        <section class="kart-klinik p-4 h-100 d-flex flex-column position-relative overflow-hidden">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <span class="badge rounded-pill px-3 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    04 · Randevu
+                </span>
+                <span class="small fw-semibold text-muted">
+                    Operasyon
+                </span>
+            </div>
+            <h2 class="h5 fw-bold mb-1">Randevu Yönetimi</h2>
+            <p class="text-muted small mb-4">
+                Randevu onay ve takip işlemleri.
+            </p>
+            <div class="d-grid mt-auto">
+                <a asp-controller="Randevu" asp-action="Index" class="btn btn-klinik py-2">
                     Randevuları Yönet
                 </a>
-                </div>
             </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Kullanıcı Yönetimi</h5>
-                    <p>Kullanıcı ve rol işlemleri.</p>
-                    <a asp-controller="KullaniciYonetim"
-                        asp-action="Index"
-                        class="btn btn-primary">
-                        Kullanıcıları Yönet
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Raporlama</h5>
-                    <p>Klinik istatistikleri ve raporlar.</p>
-                    <a asp-controller="Raporlama"
-                        asp-action="Index"
-                        class="btn btn-primary">
-                        Raporları Görüntüle
-                    </a>
-                </div>
-            </div>
-        </div>
-
+        </section>
     </div>
 
+    <div class="col-md-6 col-lg-4">
+        <section class="kart-klinik p-4 h-100 d-flex flex-column position-relative overflow-hidden">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <span class="badge rounded-pill px-3 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    05 · Kullanıcı
+                </span>
+                <span class="small fw-semibold text-muted">
+                    Yetki
+                </span>
+            </div>
+            <h2 class="h5 fw-bold mb-1">Kullanıcı Yönetimi</h2>
+            <p class="text-muted small mb-4">
+                Kullanıcı ve rol işlemleri.
+            </p>
+            <div class="d-grid mt-auto">
+                <a asp-controller="Kullanici" asp-action="Index" class="btn btn-klinik py-2">
+                    Kullanıcıları Yönet
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <section class="kart-klinik p-4 h-100 d-flex flex-column position-relative overflow-hidden">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <span class="badge rounded-pill px-3 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    06 · Analiz
+                </span>
+                <span class="small fw-semibold text-muted">
+                    İstatistik
+                </span>
+            </div>
+            <h2 class="h5 fw-bold mb-1">Raporlama</h2>
+            <p class="text-muted small mb-4">
+                Klinik istatistikleri ve raporlar.
+            </p>
+            <div class="d-grid mt-auto">
+                <a asp-controller="Raporlama" asp-action="Index" class="btn btn-klinik py-2">
+                    Raporları Görüntüle
+                </a>
+            </div>
+        </section>
+    </div>
 </div>

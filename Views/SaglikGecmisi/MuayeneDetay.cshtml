@@ -4,111 +4,110 @@
     ViewData["Title"] = "Muayene Detayları";
 }
 
-<div class="container mt-4">
-
-    <h1>Muayene Detayları</h1>
-
-    <div class="card mb-4">
-
-        <div class="card-header">
-            <strong>Hasta ve Muayene Bilgileri</strong>
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                Sağlık Kayıtları · Muayene Detayı
+            </span>
+            <h1 class="h3 fw-bold mb-1">Muayene Detayları</h1>
+            <p class="text-muted small mb-0">
+                Evcil hayvanınıza ait muayene özeti, teşhis, tedavi ve hekim önerileri
+            </p>
         </div>
+        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2 sayisal-veri align-self-md-start">
+            @Model.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
+        </span>
+    </div>
+</section>
 
-        <div class="card-body">
-
-            <dl class="row mb-0">
-
-                <dt class="col-sm-3">Evcil Hayvan</dt>
-                <dd class="col-sm-9">
-                    @Model.Randevu.EvcilHayvan.Ad
-                </dd>
-
-                <dt class="col-sm-3">Tür</dt>
-                <dd class="col-sm-9">
-                    @Model.Randevu.EvcilHayvan.Tur
-                </dd>
-
-                <dt class="col-sm-3">Veteriner Hekim</dt>
-                <dd class="col-sm-9">
-                    @Model.Randevu.Veteriner.Ad
-                    @Model.Randevu.Veteriner.Soyad
-                </dd>
-
-                <dt class="col-sm-3">Hizmet</dt>
-                <dd class="col-sm-9">
-                    @Model.Randevu.Hizmet.Ad
-                </dd>
-
-                <dt class="col-sm-3">Muayene Tarihi</dt>
-                <dd class="col-sm-9">
-                    @Model.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
-                </dd>
-
-            </dl>
-
-        </div>
-
+<section class="kart-klinik p-4 p-md-5 mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="border-color: var(--klinik-sinir) !important;">
+        <h2 class="h6 fw-bold mb-0" style="color: var(--klinik-ana);">
+            Hasta ve Muayene Bilgileri
+        </h2>
+        <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+            00
+        </span>
     </div>
 
-    <div class="card mb-3">
+    <dl class="row mb-0 small g-3">
+        <dt class="col-sm-3 text-muted">Evcil Hayvan</dt>
+        <dd class="col-sm-9 fw-semibold">@Model.Randevu.EvcilHayvan.Ad</dd>
 
-        <div class="card-header">
-            <strong>Muayene Notu</strong>
+        <dt class="col-sm-3 text-muted">Tür</dt>
+        <dd class="col-sm-9">@Model.Randevu.EvcilHayvan.Tur</dd>
+
+        <dt class="col-sm-3 text-muted">Veteriner Hekim</dt>
+        <dd class="col-sm-9 fw-medium">@Model.Randevu.Veteriner.Ad @Model.Randevu.Veteriner.Soyad</dd>
+
+        <dt class="col-sm-3 text-muted">Hizmet</dt>
+        <dd class="col-sm-9">@Model.Randevu.Hizmet.Ad</dd>
+
+        <dt class="col-sm-3 text-muted">Muayene Tarihi</dt>
+        <dd class="col-sm-9 sayisal-veri fw-semibold">@Model.Randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</dd>
+    </dl>
+</section>
+
+<section class="row g-3 g-md-4 mb-4">
+    <div class="col-md-6">
+        <div class="kart-klinik p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="border-color: var(--klinik-sinir) !important;">
+                <h2 class="h6 fw-bold mb-0" style="color: var(--klinik-ana);">Muayene Notu</h2>
+                <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">01</span>
+            </div>
+            <div class="p-3 rounded-3 border small text-dark mb-0" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important; white-space: pre-wrap;">@Model.MuayeneNotu</div>
         </div>
-
-        <div class="card-body"
-             style="white-space: pre-wrap;">@Model.MuayeneNotu</div>
-
     </div>
 
-    <div class="card mb-3">
-
-        <div class="card-header">
-            <strong>Teşhis</strong>
+    <div class="col-md-6">
+        <div class="kart-klinik p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="border-color: var(--klinik-sinir) !important;">
+                <h2 class="h6 fw-bold mb-0" style="color: var(--klinik-ana);">Teşhis</h2>
+                <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">02</span>
+            </div>
+            <div class="p-3 rounded-3 border small text-dark mb-0" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important; white-space: pre-wrap;">@(Model.Teshis ?? "Teşhis bilgisi girilmemiş.")</div>
         </div>
-
-        <div class="card-body"
-             style="white-space: pre-wrap;">@(Model.Teshis ?? "Teşhis bilgisi girilmemiş.")</div>
-
     </div>
 
-    <div class="card mb-3">
-
-        <div class="card-header">
-            <strong>Tedavi</strong>
+    <div class="col-md-6">
+        <div class="kart-klinik p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="border-color: var(--klinik-sinir) !important;">
+                <h2 class="h6 fw-bold mb-0" style="color: var(--klinik-ana);">Tedavi</h2>
+                <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">03</span>
+            </div>
+            <div class="p-3 rounded-3 border small text-dark mb-0" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important; white-space: pre-wrap;">@(Model.Tedavi ?? "Tedavi bilgisi girilmemiş.")</div>
         </div>
-
-        <div class="card-body"
-             style="white-space: pre-wrap;">@(Model.Tedavi ?? "Tedavi bilgisi girilmemiş.")</div>
-
     </div>
 
-    <div class="card mb-3">
-
-        <div class="card-header">
-            <strong>Veteriner Önerileri</strong>
+    <div class="col-md-6">
+        <div class="kart-klinik p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="border-color: var(--klinik-sinir) !important;">
+                <h2 class="h6 fw-bold mb-0" style="color: var(--klinik-ana);">Veteriner Önerileri</h2>
+                <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">04</span>
+            </div>
+            <div class="p-3 rounded-3 border small text-dark mb-0" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important; white-space: pre-wrap;">@(Model.Oneriler ?? "Öneri bilgisi girilmemiş.")</div>
         </div>
-
-        <div class="card-body"
-             style="white-space: pre-wrap;">@(Model.Oneriler ?? "Öneri bilgisi girilmemiş.")</div>
-
     </div>
+</section>
 
-    <div class="alert alert-info">
-        Bu kayıt veteriner hekiminiz tarafından oluşturulmuştur.
-        Sağlık kayıtları yalnızca görüntülenebilir.
-    </div>
+<div class="alert alert-info rounded-3 shadow-sm border-0 small mb-4" role="alert">
+    Bu kayıt veteriner hekiminiz tarafından oluşturulmuştur. Sağlık kayıtları yalnızca görüntülenebilir.
+</div>
 
-    <a asp-action="MuayeneGecmisi"
-       asp-route-id="@Model.Randevu.EvcilHayvanId"
-       class="btn btn-secondary">
-        Muayene Geçmişine Dön
-    </a>
+<div class="kart-klinik p-3 p-md-4">
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-action="MuayeneGecmisi"
+           asp-route-id="@Model.Randevu.EvcilHayvanId"
+           class="btn btn-klinik px-4 py-2">
+            Muayene Geçmişine Dön
+        </a>
 
-    <a asp-controller="Uye"
-       asp-action="Index"
-       class="btn btn-outline-secondary">
+        <a asp-controller="Uye"
+           asp-action="Index"
+           class="btn btn-outline-secondary px-4 py-2">
         Üye Paneline Dön
-    </a>
-
+        </a>
+    </div>
 </div>
