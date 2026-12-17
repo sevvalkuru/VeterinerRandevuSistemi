@@ -2,43 +2,60 @@
     ViewData["Title"] = "Yapay Zekâ Bağlantısı";
 }
 
-<section class="kart-klinik p-4 mb-4">
-    <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
-        Entegrasyon · MCP Bağlantısı
-    </span>
-    <h1 class="h3 fw-bold mb-1">Yapay Zekâ Bağlantısı</h1>
-    <p class="text-muted small mb-0">
-        MCP uyumlu yapay zekâ uygulamalarını veteriner kliniği hesabınıza bağlayabilirsiniz.
-    </p>
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <div>
+            <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                Entegrasyon · MCP Bağlantısı
+            </span>
+            <h1 class="h3 fw-bold mb-1">Yapay Zekâ Bağlantısı</h1>
+            <p class="text-muted small mb-0">
+                MCP uyumlu yapay zekâ uygulamalarını veteriner kliniği hesabınıza bağlayabilirsiniz.
+            </p>
+        </div>
+        <span class="badge rounded-pill px-3 py-2 small fw-semibold sayisal-veri align-self-sm-start" style="background-color: var(--klinik-vurgu-acik); color: #92400E;">
+            30 dk Geçerli Anahtar
+        </span>
+    </div>
 </section>
 
 <div class="row">
     <div class="col-lg-8">
-        <section class="kart-klinik p-4 mb-4">
-            <h2 class="h6 fw-bold mb-3 pb-2 border-bottom" style="color: var(--klinik-ana);">
+        <section class="kart-klinik p-4 p-md-5 mb-4">
+            <h2 class="h6 fw-bold mb-3 pb-2 border-bottom" style="color: var(--klinik-ana); border-color: var(--klinik-sinir) !important;">
                 MCP Bağlantı Bilgileri
             </h2>
 
-            <div class="mb-3">
-                <span class="d-block small text-muted fw-medium mb-1">Sunucu adresi</span>
-                <div class="p-3 rounded-3 border bg-light">
-                    <code class="sayisal-veri small">
+            <div class="mb-4">
+                <span class="d-block small text-muted fw-semibold mb-2">Sunucu adresi</span>
+                <div class="p-3 rounded-3 border shadow-sm" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+                    <code class="sayisal-veri small fw-semibold" style="color: var(--klinik-ana);">
                         @(Context.Request.Scheme + "://" +
                           Context.Request.Host + "/mcp")
                     </code>
                 </div>
             </div>
 
-            <hr class="my-4" />
+            <hr class="my-4" style="border-color: var(--klinik-sinir);" />
 
-            <h3 class="h6 fw-bold mb-2">Kullanılabilir araçlar</h3>
-            <ul class="small mb-4 ps-3">
-                <li class="mb-1">Uygun randevu saatlerini sorgulama</li>
-                <li class="mb-1">Evcil hayvan aşı takvimini görüntüleme</li>
-                <li>Yeni randevu oluşturma</li>
+            <h3 class="h6 fw-bold mb-3" style="color: var(--klinik-ana);">Kullanılabilir araçlar</h3>
+            <ul class="list-unstyled small mb-4 d-flex flex-column gap-2">
+                <li class="d-flex align-items-center gap-2 p-2 rounded-3 border" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+                    <span class="badge rounded-pill px-2 py-1 fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">01</span>
+                    <span>Uygun randevu saatlerini sorgulama</span>
+                </li>
+                <li class="d-flex align-items-center gap-2 p-2 rounded-3 border" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+                    <span class="badge rounded-pill px-2 py-1 fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">02</span>
+                    <span>Evcil hayvan aşı takvimini görüntüleme</span>
+                </li>
+                <li class="d-flex align-items-center gap-2 p-2 rounded-3 border" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+                    <span class="badge rounded-pill px-2 py-1 fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">03</span>
+                    <span>Yeni randevu oluşturma</span>
+                </li>
             </ul>
 
-            <div class="alert alert-warning rounded-3 small mb-4" role="alert">
+            <div class="alert alert-warning rounded-3 shadow-sm border-0 small mb-4" role="alert">
                 Bağlantı anahtarınız 30 dakika geçerlidir. Bu anahtarı başka kişilerle paylaşmayınız.
             </div>
 

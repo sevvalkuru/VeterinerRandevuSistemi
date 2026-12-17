@@ -102,6 +102,131 @@ public class VeterinerRandevuController : Controller
         return View(randevu);
     }
 
+    // Bekleyen randevuyu onayla
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Onayla(int id)
+    {
+        var veteriner = await AktifVeterineriGetir();
+
+        if (veteriner == null)
+        {
+            return Forbid();
+        }
+
+        var randevu = await _context.Randevular
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x =>
+                x.Id == id &&
+                x.VeterinerId == veteriner.Id);
+
+        if (randevu == null)
+        {
+            return NotFound();
+        }
+
+        if (randevu.Durum != RandevuDurumu.Bekliyor)
+        {
+            TempData["Hata"] =
+                "Yalnızca bekleyen randevular onaylanabilir.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        var simdi = DateTime.Now;
+
+        if (randevu.BaslangicZamani <= simdi)
+        {
+            TempData["Hata"] =
+                "Başlangıç zamanı geçmiş randevular onaylanamaz.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        int etkilenen = await _context.Randevular
+            .Where(x =>
+                x.Id == id &&
+                x.VeterinerId == veteriner.Id &&
+                x.Veteriner.AktifMi &&
+                x.Veteriner.KullaniciId == veteriner.KullaniciId &&
+                x.Durum == RandevuDurumu.Bekliyor &&
+                x.BaslangicZamani > simdi)
+            .ExecuteUpdateAsync(setters =>
+                setters.SetProperty(
+                    x => x.Durum,
+                    RandevuDurumu.Onaylandi));
+
+        if (etkilenen == 0)
+        {
+            TempData["Hata"] =
+                "Randevu onaylanamadı. Randevu durumu değişmiş olabilir.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        TempData["Basarili"] =
+            "Randevu başarıyla onaylandı.";
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    // Bekleyen randevuyu reddet
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Reddet(int id)
+    {
+        var veteriner = await AktifVeterineriGetir();
+
+        if (veteriner == null)
+        {
+            return Forbid();
+        }
+
+        var randevu = await _context.Randevular
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x =>
+                x.Id == id &&
+                x.VeterinerId == veteriner.Id);
+
+        if (randevu == null)
+        {
+            return NotFound();
+        }
+
+        if (randevu.Durum != RandevuDurumu.Bekliyor)
+        {
+            TempData["Hata"] =
+                "Yalnızca bekleyen randevular reddedilebilir.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        int etkilenen = await _context.Randevular
+            .Where(x =>
+                x.Id == id &&
+                x.VeterinerId == veteriner.Id &&
+                x.Veteriner.AktifMi &&
+                x.Veteriner.KullaniciId == veteriner.KullaniciId &&
+                x.Durum == RandevuDurumu.Bekliyor)
+            .ExecuteUpdateAsync(setters =>
+                setters.SetProperty(
+                    x => x.Durum,
+                    RandevuDurumu.Reddedildi));
+
+        if (etkilenen == 0)
+        {
+            TempData["Hata"] =
+                "Randevu reddedilemedi. Randevu durumu değişmiş olabilir.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        TempData["Basarili"] =
+            "Randevu başarıyla reddedildi.";
+
+        return RedirectToAction(nameof(Index));
+    }
+
     // Onaylanan randevuyu tamamla
     [HttpPost]
     [ValidateAntiForgeryToken]

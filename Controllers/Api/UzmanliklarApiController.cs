@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerRandevuSistemi.Data;
+using VeterinerRandevuSistemi.DTOs;
 
 namespace VeterinerRandevuSistemi.Controllers.Api;
 
@@ -18,17 +19,18 @@ public class UzmanliklarApiController : ControllerBase
         _context = context;
     }
 
+    // GET: api/uzmanliklar
     [HttpGet]
     public async Task<IActionResult> GetUzmanliklar()
     {
         var uzmanliklar = await _context.Uzmanliklar
             .AsNoTracking()
             .OrderBy(x => x.Ad)
-            .Select(x => new
+            .Select(x => new UzmanlikDto
             {
-                x.Id,
-                x.Ad,
-                x.Aciklama
+                Id = x.Id,
+                Ad = x.Ad,
+                Aciklama = x.Aciklama
             })
             .ToListAsync();
 

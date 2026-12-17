@@ -4,48 +4,65 @@
     ViewData["Title"] = "Uzmanlık Sil";
 }
 
-<section class="kart-klinik p-4 mb-4">
-    <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold bg-danger-subtle text-danger">
-        Uzmanlık Alanları · Silme Onayı
-    </span>
-    <h1 class="h3 fw-bold mb-1">Uzmanlık Sil</h1>
-    <p class="text-muted small mb-0">
-        @Model.Ad
-    </p>
+<section class="kart-klinik p-4 p-md-5 mb-4 position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, var(--klinik-ana), #2E8B6E, var(--klinik-vurgu));"></div>
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <div>
+            <span class="badge rounded-pill px-3 py-1 mb-2 small fw-semibold bg-danger-subtle text-danger">
+                Uzmanlık Alanları · Silme Onayı
+            </span>
+            <h1 class="h3 fw-bold mb-1">Uzmanlık Sil</h1>
+            <p class="text-muted small mb-0">
+                @Model.Ad
+            </p>
+        </div>
+        <span class="badge rounded-pill px-3 py-2 small fw-semibold sayisal-veri align-self-sm-start bg-danger-subtle text-danger">
+            #@Model.Id
+        </span>
+    </div>
 </section>
 
-<div class="alert alert-danger rounded-3 small mb-4" role="alert">
+<div class="alert alert-danger rounded-3 shadow-sm border-0 small mb-4" role="alert">
     Bu uzmanlığı silmek istediğinizden emin misiniz? Bir veterinere atanmış uzmanlıklar silinemez.
 </div>
 
 <div class="row">
     <div class="col-lg-7">
-        <section class="kart-klinik p-4 mb-4">
-            <h2 class="h6 fw-bold mb-3 pb-2 border-bottom" style="color: var(--klinik-ana);">
-                Uzmanlık Bilgileri
-            </h2>
+        <section class="kart-klinik p-4 p-md-5 mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="border-color: var(--klinik-sinir) !important;">
+                <h2 class="h6 fw-bold mb-0" style="color: var(--klinik-ana);">
+                    Uzmanlık Bilgileri
+                </h2>
+                <span class="badge rounded-pill px-2 py-1 small fw-semibold sayisal-veri" style="background-color: var(--klinik-acik); color: var(--klinik-ana);">
+                    01
+                </span>
+            </div>
 
-            <dl class="row mb-0 small g-2">
-                <dt class="col-sm-4 text-muted">Uzmanlık Adı</dt>
-                <dd class="col-sm-8 fw-semibold">@Model.Ad</dd>
-            </dl>
+            <div class="p-3 rounded-3 border" style="background-color: var(--klinik-zemin); border-color: var(--klinik-sinir) !important;">
+                <dl class="row mb-0 small g-2">
+                    <dt class="col-sm-4 text-muted">Uzmanlık Adı</dt>
+                    <dd class="col-sm-8 fw-semibold mb-0">@Model.Ad</dd>
+                </dl>
+            </div>
         </section>
 
-        <form asp-action="Delete"
-              asp-route-id="@Model.Id"
-              method="post">
-            <input type="hidden" asp-for="Id" />
+        <div class="kart-klinik p-3 p-md-4">
+            <form asp-action="Delete"
+                  asp-route-id="@Model.Id"
+                  method="post">
+                <input type="hidden" asp-for="Id" />
 
-            <div class="d-flex flex-wrap gap-2">
-                <button type="submit" class="btn btn-danger px-4 py-2">
-                    Evet, Sil
-                </button>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-danger px-4 py-2">
+                        Evet, Sil
+                    </button>
 
-                <a asp-action="Index"
-                   class="btn btn-outline-secondary px-4 py-2">
-                    Vazgeç
-                </a>
-            </div>
-        </form>
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary px-4 py-2">
+                        Vazgeç
+                    </a>
+                </div>
+            </form>
+        </div>
     </div>
 </div>

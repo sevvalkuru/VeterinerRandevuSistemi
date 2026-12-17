@@ -10,7 +10,7 @@ using VeterinerRandevuSistemi.Services;
 
 namespace VeterinerRandevuSistemi.Controllers;
 
-[Authorize(Roles = "Uye")]
+[Authorize(Roles = "Uye,Admin")]
 public class RandevuController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -30,7 +30,7 @@ public class RandevuController : Controller
         _randevuService = randevuService;
     }
 
-    // Üyenin kendi randevularını listele
+    // Admin tüm randevuları, üye kendi evcil hayvanlarına ait randevuları listeler
     [HttpGet]
     public async Task<IActionResult> Index()
     {
@@ -41,12 +41,18 @@ public class RandevuController : Controller
             return Challenge();
         }
 
-        var randevular = await _context.Randevular
+        var sorgu = _context.Randevular
             .Include(x => x.EvcilHayvan)
             .Include(x => x.Veteriner)
             .Include(x => x.Hizmet)
-            .Where(x => x.EvcilHayvan.SahipId == kullaniciId)
-            .AsNoTracking()
+            .AsNoTracking();
+
+        if (!User.IsInRole("Admin"))
+        {
+            sorgu = sorgu.Where(x => x.EvcilHayvan.SahipId == kullaniciId);
+        }
+
+        var randevular = await sorgu
             .OrderByDescending(x => x.BaslangicZamani)
             .ToListAsync();
 

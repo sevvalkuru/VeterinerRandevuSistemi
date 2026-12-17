@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerRandevuSistemi.Data;
+using VeterinerRandevuSistemi.DTOs;
 
 namespace VeterinerRandevuSistemi.Controllers.Api;
 
@@ -68,14 +69,14 @@ public class HizmetlerApiController : ControllerBase
 
         var hizmetler = await sorgu
             .OrderBy(x => x.Ad)
-            .Select(x => new
+            .Select(x => new HizmetDto
             {
-                x.Id,
-                x.Ad,
-                x.Aciklama,
-                x.SureDakika,
-                x.Ucret,
-                x.KlinikId,
+                Id = x.Id,
+                Ad = x.Ad,
+                Aciklama = x.Aciklama,
+                SureDakika = x.SureDakika,
+                Ucret = x.Ucret,
+                KlinikId = x.KlinikId,
                 KlinikAdi = x.Klinik.Ad
             })
             .ToListAsync();
@@ -99,14 +100,14 @@ public class HizmetlerApiController : ControllerBase
         var hizmet = await _context.Hizmetler
             .AsNoTracking()
             .Where(x => x.Id == id && x.AktifMi)
-            .Select(x => new
+            .Select(x => new HizmetDto
             {
-                x.Id,
-                x.Ad,
-                x.Aciklama,
-                x.SureDakika,
-                x.Ucret,
-                x.KlinikId,
+                Id = x.Id,
+                Ad = x.Ad,
+                Aciklama = x.Aciklama,
+                SureDakika = x.SureDakika,
+                Ucret = x.Ucret,
+                KlinikId = x.KlinikId,
                 KlinikAdi = x.Klinik.Ad
             })
             .FirstOrDefaultAsync();

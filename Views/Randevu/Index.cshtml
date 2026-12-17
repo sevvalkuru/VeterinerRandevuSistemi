@@ -81,6 +81,9 @@ else
                 <tbody class="small">
                     @foreach (var randevu in Model)
                     {
+                        var gercekSure = (int)(randevu.BitisZamani -
+                            randevu.BaslangicZamani).TotalMinutes;
+
                         <tr>
                             <td class="px-3 py-3 fw-semibold">@randevu.EvcilHayvan.Ad</td>
                             <td class="px-3 py-3">@randevu.Hizmet.Ad</td>
@@ -89,7 +92,9 @@ else
                             <td class="px-3 py-3 sayisal-veri text-nowrap">
                                 @randevu.BaslangicZamani.ToString("HH:mm") - @randevu.BitisZamani.ToString("HH:mm")
                             </td>
-                            <td class="px-3 py-3 sayisal-veri text-nowrap">@randevu.SureDakika dk</td>
+                            <td class="px-3 py-3 sayisal-veri text-nowrap">
+                                @gercekSure dk
+                            </td>
                             <td class="px-3 py-3 sayisal-veri fw-bold text-nowrap" style="color: var(--klinik-ana);">@randevu.Ucret.ToString("N2") TL</td>
                             <td class="px-3 py-3 text-nowrap">
                                 @switch (randevu.Durum)

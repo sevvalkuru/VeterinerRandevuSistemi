@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerRandevuSistemi.Data;
+using VeterinerRandevuSistemi.DTOs;
 
 namespace VeterinerRandevuSistemi.Controllers.Api;
 
@@ -79,13 +80,13 @@ public class VeterinerlerApiController : ControllerBase
         var veterinerler = await sorgu
             .OrderBy(x => x.Ad)
             .ThenBy(x => x.Soyad)
-            .Select(x => new
+            .Select(x => new VeterinerDto
             {
-                x.Id,
-                x.Ad,
-                x.Soyad,
-                x.Ozgecmis,
-                x.KlinikId,
+                Id = x.Id,
+                Ad = x.Ad,
+                Soyad = x.Soyad,
+                Ozgecmis = x.Ozgecmis,
+                KlinikId = x.KlinikId,
                 KlinikAdi = x.Klinik.Ad
             })
             .ToListAsync();
@@ -100,13 +101,13 @@ public class VeterinerlerApiController : ControllerBase
         var veteriner = await _context.Veterinerler
             .AsNoTracking()
             .Where(x => x.Id == id && x.AktifMi)
-            .Select(x => new
+            .Select(x => new VeterinerDto
             {
-                x.Id,
-                x.Ad,
-                x.Soyad,
-                x.Ozgecmis,
-                x.KlinikId,
+                Id = x.Id,
+                Ad = x.Ad,
+                Soyad = x.Soyad,
+                Ozgecmis = x.Ozgecmis,
+                KlinikId = x.KlinikId,
                 KlinikAdi = x.Klinik.Ad
             })
             .FirstOrDefaultAsync();
@@ -124,10 +125,10 @@ public class VeterinerlerApiController : ControllerBase
                 .AsNoTracking()
                 .Where(x => x.VeterinerId == id)
                 .OrderBy(x => x.Uzmanlik.Ad)
-                .Select(x => new
+                .Select(x => new VeterinerUzmanlikDto
                 {
-                    x.Uzmanlik.Id,
-                    x.Uzmanlik.Ad
+                    Id = x.Uzmanlik.Id,
+                    Ad = x.Uzmanlik.Ad
                 })
                 .ToListAsync();
 
@@ -139,20 +140,20 @@ public class VeterinerlerApiController : ControllerBase
                     x.Hizmet.AktifMi &&
                     x.Hizmet.KlinikId == veteriner.KlinikId)
                 .OrderBy(x => x.Hizmet.Ad)
-                .Select(x => new
+                .Select(x => new VeterinerHizmetDto
                 {
-                    x.Hizmet.Id,
-                    x.Hizmet.Ad,
-                    x.Hizmet.SureDakika,
-                    x.Hizmet.Ucret
+                    Id = x.Hizmet.Id,
+                    Ad = x.Hizmet.Ad,
+                    SureDakika = x.Hizmet.SureDakika,
+                    Ucret = x.Hizmet.Ucret
                 })
                 .ToListAsync();
 
-        return Ok(new
+        return Ok(new VeterinerDetayDto
         {
-            veteriner,
-            uzmanliklar,
-            hizmetler
+            Veteriner = veteriner,
+            Uzmanliklar = uzmanliklar,
+            Hizmetler = hizmetler
         });
     }
 }

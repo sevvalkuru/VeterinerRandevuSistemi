@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerRandevuSistemi.Data;
 using VeterinerRandevuSistemi.Services;
+using VeterinerRandevuSistemi.DTOs;
 
 namespace VeterinerRandevuSistemi.Controllers.Api;
 
@@ -107,31 +108,31 @@ public class MusaitlikApiController : ControllerBase
                 bitis);
 
         var veterinerler = musaitVeterinerler
-            .Select(v => new
+            .Select(v => new MusaitVeterinerDto
             {
-                v.Id,
-                v.Ad,
-                v.Soyad,
-                v.KlinikId,
+                Id = v.Id,
+                Ad = v.Ad,
+                Soyad = v.Soyad,
+                KlinikId = v.KlinikId,
                 KlinikAdi = v.Klinik.Ad
             })
             .ToList();
 
-        return Ok(new
+        return Ok(new MusaitlikDto
         {
-            hizmetId = hizmet.Id,
-            hizmetAdi = hizmet.Ad,
-            baslangic,
-            bitis,
-            sureDakika = hizmet.SureDakika,
-            ucret = hizmet.Ucret,
+            HizmetId = hizmet.Id,
+            HizmetAdi = hizmet.Ad,
+            Baslangic = baslangic,
+            Bitis = bitis,
+            SureDakika = hizmet.SureDakika,
+            Ucret = hizmet.Ucret,
 
-            musaitVeterinerSayisi =
+            MusaitVeterinerSayisi =
                 veterinerler.Count,
 
-            veterinerler,
+            Veterinerler = veterinerler,
 
-            mesaj = !klinikAcik
+            Mesaj = !klinikAcik
                 ? "Klinik seçilen zaman aralığında kapalıdır."
                 : veterinerler.Count > 0
                     ? "Müsait veterinerler bulundu."

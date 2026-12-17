@@ -7,7 +7,7 @@ using VeterinerRandevuSistemi.Models;
 
 namespace VeterinerRandevuSistemi.Controllers;
 
-[Authorize(Roles = "Uye")]
+[Authorize(Roles = "Uye,Veteriner,Admin")]
 public class EvcilHayvanController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -21,7 +21,7 @@ public class EvcilHayvanController : Controller
         _userManager = userManager;
     }
 
-    // Üyenin kendi hayvanlarının listelenmesi
+    // Üye kendi hayvanlarını, Veteriner kendi hastalarını, Admin tümünü listeler
     [HttpGet]
     public async Task<IActionResult> Index()
     {
@@ -32,9 +32,42 @@ public class EvcilHayvanController : Controller
             return Challenge();
         }
 
-        var hayvanlar = await _context.EvcilHayvanlar
-            .Where(x => x.SahipId == kullaniciId)
-            .AsNoTracking()
+        IQueryable<EvcilHayvan> sorgu = _context.EvcilHayvanlar
+            .AsNoTracking();
+
+        if (User.IsInRole("Admin"))
+        {
+            // Admin tüm evcil hayvanları görür
+        }
+        else if (User.IsInRole("Veteriner"))
+        {
+            var veteriner = await _context.Veterinerler
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.KullaniciId == kullaniciId);
+
+            if (veteriner == null)
+            {
+                return View(new List<EvcilHayvan>());
+            }
+
+            var randevuHayvanIds = _context.Randevular
+                .Where(x => x.VeterinerId == veteriner.Id)
+                .Select(x => x.EvcilHayvanId);
+
+            var muayeneHayvanIds = _context.MuayeneKayitlari
+                .Where(x => x.Randevu.VeterinerId == veteriner.Id)
+                .Select(x => x.Randevu.EvcilHayvanId);
+
+            sorgu = sorgu.Where(x =>
+                randevuHayvanIds.Contains(x.Id) ||
+                muayeneHayvanIds.Contains(x.Id));
+        }
+        else
+        {
+            sorgu = sorgu.Where(x => x.SahipId == kullaniciId);
+        }
+
+        var hayvanlar = await sorgu
             .OrderBy(x => x.Ad)
             .ToListAsync();
 
@@ -43,6 +76,7 @@ public class EvcilHayvanController : Controller
 
     // Hayvan ekleme formu
     [HttpGet]
+    [Authorize(Roles = "Uye")]
     public IActionResult Create()
     {
         return View(new EvcilHayvan
@@ -54,6 +88,7 @@ public class EvcilHayvanController : Controller
     // Yeni hayvan kaydetme
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Uye")]
     public async Task<IActionResult> Create(
         [Bind("Ad,Tur,Irk,DogumTarihi,Kilo")]
         EvcilHayvan hayvan)
@@ -95,6 +130,7 @@ public class EvcilHayvanController : Controller
 
     // Hayvan düzenleme formu
     [HttpGet]
+    [Authorize(Roles = "Uye")]
     public async Task<IActionResult> Edit(int id)
     {
         var kullaniciId = _userManager.GetUserId(User);
@@ -120,6 +156,7 @@ public class EvcilHayvanController : Controller
     // Hayvan bilgilerini güncelleme
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Uye")]
     public async Task<IActionResult> Edit(
         int id,
         [Bind("Id,Ad,Tur,Irk,DogumTarihi,Kilo")]
@@ -179,6 +216,7 @@ public class EvcilHayvanController : Controller
 
     // Hayvan silme onay ekranı
     [HttpGet]
+    [Authorize(Roles = "Uye")]
     public async Task<IActionResult> Delete(int id)
     {
         var kullaniciId = _userManager.GetUserId(User);
@@ -205,6 +243,7 @@ public class EvcilHayvanController : Controller
     // Hayvan silme işlemi
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Uye")]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var kullaniciId = _userManager.GetUserId(User);

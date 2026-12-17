@@ -276,4 +276,38 @@ public class AsiKaydiController : Controller
 
         return RedirectToAction(nameof(Index));
     }
+
+    // Aşı kaydını güvenli şekilde sil
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var veteriner = await AktifVeterineriGetir();
+
+        if (veteriner == null)
+        {
+            return Forbid();
+        }
+
+        var yetkiliIds = YetkiliHayvanIds(veteriner.Id);
+
+        var kayit = await _context.AsiKayitlari
+            .FirstOrDefaultAsync(x =>
+                x.Id == id &&
+                yetkiliIds.Contains(x.EvcilHayvanId));
+
+        if (kayit == null)
+        {
+            return NotFound();
+        }
+
+        _context.AsiKayitlari.Remove(kayit);
+
+        await _context.SaveChangesAsync();
+
+        TempData["Basarili"] =
+            "Aşı kaydı başarıyla silindi.";
+
+        return RedirectToAction(nameof(Index));
+    }
 }
